@@ -468,85 +468,75 @@
     .btn-buy:hover { background: var(--amber-hover); }
     .btn-buy:active { transform: scale(0.97); }
 
-    /* ================= 3-MONTH AVAILABILITY CALENDAR ================= */
-    .cal-section {
-      margin-top: 34px;
-      padding-top: 26px;
-      border-top: 2px solid var(--line);
+    /* ================= CALENDAR (1 MONTH IN CARD / 3 MONTHS IN DETAIL) ================= */
+    .card-cal {
+      margin: 14px 0 16px;
+      padding: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 14px;
     }
 
-    .cal-header {
+    .card-cal-top {
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      align-items: flex-end;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 16px;
+      gap: 8px;
+      margin-bottom: 8px;
     }
 
-    .cal-header h3 {
+    .card-cal-month {
       font-family: var(--serif);
+      font-size: 16px;
       font-weight: 600;
-      font-size: 25px;
       color: var(--forest-900);
+      text-transform: capitalize;
     }
 
-    .cal-header p {
-      font-size: 13.5px;
-      color: var(--ink-muted);
-      margin-top: 4px;
+    .card-cal-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
     }
+
+    .cal-arrow {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--forest-900);
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .cal-arrow:disabled { opacity: 0.32; cursor: default; }
 
     .cal-legend {
       display: flex;
       align-items: center;
-      gap: 14px;
-      font-size: 13px;
+      gap: 12px;
+      font-size: 12px;
       font-weight: 600;
-      color: var(--ink);
+      color: var(--ink-muted);
+      margin-top: 8px;
     }
 
     .legend-item {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
     }
 
     .legend-dot {
-      width: 14px;
-      height: 14px;
-      border-radius: 4px;
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
       display: inline-block;
     }
     .legend-dot.free { background: var(--free-bg); }
     .legend-dot.busy { background: var(--busy-bg); }
-
-    .cal-scope {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 12px;
-      margin-bottom: 4px;
-      scrollbar-width: none;
-    }
-    .cal-scope::-webkit-scrollbar { display: none; }
-
-    .scope-btn {
-      border: 1.5px solid var(--line);
-      background: var(--surface);
-      color: var(--forest-900);
-      padding: 8px 15px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      white-space: nowrap;
-      cursor: pointer;
-    }
-    .scope-btn.active {
-      background: var(--forest-900);
-      border-color: var(--forest-900);
-      color: #ffffff;
-    }
 
     .months-grid {
       display: grid;
@@ -557,16 +547,16 @@
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 16px;
-      padding: 16px;
+      padding: 15px;
       box-shadow: 0 6px 18px rgba(15, 56, 37, 0.06);
     }
 
     .month-title {
       font-family: var(--serif);
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 600;
       color: var(--forest-900);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       text-transform: capitalize;
     }
 
@@ -574,37 +564,42 @@
     .days-grid {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
-      gap: 6px;
+      gap: 5px;
     }
 
     .weekdays span {
       text-align: center;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
       color: var(--ink-muted);
-      padding-bottom: 5px;
+      padding-bottom: 4px;
       text-transform: uppercase;
     }
 
     .day-cell {
-      height: 36px;
-      border-radius: 9px;
+      height: 31px;
+      border-radius: 8px;
       border: 2px solid transparent;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 13.5px;
+      font-size: 12.5px;
       font-weight: 700;
       background: transparent;
       color: var(--ink);
       user-select: none;
     }
 
+    .detail-months-grid .day-cell {
+      height: 35px;
+      font-size: 13px;
+    }
+
     .day-cell.empty { visibility: hidden; }
 
     .day-cell.past {
       color: #aab6ae;
-      background: #f1f4f2;
+      background: #e9efea;
       font-weight: 500;
     }
 
@@ -629,44 +624,6 @@
       color: #ffffff;
       cursor: not-allowed;
     }
-
-    .day-picker-panel {
-      margin-top: 14px;
-      background: var(--surface);
-      border: 2px solid var(--forest-700);
-      border-radius: 16px;
-      padding: 16px;
-      box-shadow: 0 10px 24px rgba(15, 56, 37, 0.1);
-    }
-
-    .day-picker-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-      gap: 8px;
-    }
-
-    .day-picker-title {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--forest-900);
-    }
-
-    .day-picker-list { display: grid; gap: 10px; }
-
-    .day-picker-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 11px 13px;
-      background: var(--canvas);
-      border-radius: 12px;
-    }
-
-    .day-picker-row strong { font-size: 14.5px; display: block; color: var(--ink); }
-    .day-picker-row small { font-size: 12.5px; color: var(--ink-muted); }
 
     /* ================= DETAIL MODAL ================= */
     .overlay {
@@ -1089,28 +1046,10 @@
     <div class="container">
       <div class="section-head">
         <h2 id="categoryHeading">Домики</h2>
-        <p>Нажмите на карточку для подробного описания или сразу нажмите «Купить».</p>
+        <p>Нажмите на свободную зелёную дату под карточкой, чтобы сразу забронировать, или откройте подробное описание (там календарь на 3 месяца).</p>
       </div>
 
       <main class="grid" id="catalog"></main>
-
-      <!-- КАЛЕНДАРЬ НА 3 МЕСЯЦА ВПЕРЁД -->
-      <section class="cal-section" id="calendarSection">
-        <div class="cal-header">
-          <div>
-            <h3>Календарь на 3 месяца</h3>
-            <p>Нажмите на зелёную дату, чтобы выбрать день заезда</p>
-          </div>
-          <div class="cal-legend">
-            <span class="legend-item"><i class="legend-dot free"></i>Свободно</span>
-            <span class="legend-item"><i class="legend-dot busy"></i>Занято</span>
-          </div>
-        </div>
-
-        <div class="cal-scope" id="calendarScope"></div>
-        <div class="months-grid" id="categoryCalendar"></div>
-        <div id="selectedDayPanel"></div>
-      </section>
     </div>
   </section>
 
@@ -1128,8 +1067,12 @@
           <p class="detail-desc" id="detailDesc"></p>
           <div class="features" id="detailFeatures"></div>
 
-          <h3 class="detail-cal-title">Свободные даты (3 месяца)</h3>
-          <p class="detail-cal-sub">Зелёные даты свободны — нажмите на любую, чтобы забронировать.</p>
+          <h3 class="detail-cal-title">Календарь на 3 месяца</h3>
+          <p class="detail-cal-sub">Зелёные даты свободны — нажмите на любую, чтобы перейти к покупке.</p>
+          <div class="cal-legend" style="margin:0 0 12px;">
+            <span class="legend-item"><i class="legend-dot free"></i>Свободно</span>
+            <span class="legend-item"><i class="legend-dot busy"></i>Занято</span>
+          </div>
           <div class="months-grid detail-months-grid" id="detailCalendar"></div>
         </div>
       </div>
@@ -1206,7 +1149,7 @@
       botUsername: "your_bot_username",
       todayStr: "",
       activeCategory: "",
-      calendarPlaceId: "all",
+      cardMonthOffset: {},
       pickedDate: "",
       detailItem: null,
       buyItem: null,
@@ -1372,7 +1315,53 @@
       return false;
     }
 
-    function buildThreeMonthsHtml({ items, scopePlaceId, selectedIso, onSelectAttr }) {
+    function buildSingleMonthCells(placeId, year, month, onSelectAttr) {
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const firstDow = (new Date(year, month, 1).getDay() + 6) % 7;
+
+      let cells = "";
+      for (let e = 0; e < firstDow; e++) cells += `<span class="day-cell empty"></span>`;
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const iso = toIso(year, month, d);
+        if (iso < state.todayStr) {
+          cells += `<span class="day-cell past">${d}</span>`;
+        } else if (isPlaceBusy(placeId, iso)) {
+          cells += `<span class="day-cell busy" title="Занято">${d}</span>`;
+        } else {
+          cells += `<button type="button" class="day-cell free" ${onSelectAttr}="${placeId}|${iso}" title="Свободно — нажмите, чтобы купить">${d}</button>`;
+        }
+      }
+      return cells;
+    }
+
+    function buildCardMonthHtml(placeId) {
+      const offset = state.cardMonthOffset[placeId] || 0;
+      const ref = new Date(state.todayStr + "T00:00:00");
+      const dt = new Date(ref.getFullYear(), ref.getMonth() + offset, 1);
+      const y = dt.getFullYear();
+      const m = dt.getMonth();
+      const cells = buildSingleMonthCells(placeId, y, m, "data-card-date");
+
+      return `
+        <div class="card-cal" data-cal-box="${escapeHtml(placeId)}">
+          <div class="card-cal-top">
+            <span class="card-cal-month">${MONTH_NAMES[m]} ${y}</span>
+            <div class="card-cal-nav">
+              <button type="button" class="cal-arrow" data-cal-step="${escapeHtml(placeId)}|-1" ${offset <= 0 ? "disabled" : ""} aria-label="Предыдущий месяц">‹</button>
+              <button type="button" class="cal-arrow" data-cal-step="${escapeHtml(placeId)}|1" ${offset >= 2 ? "disabled" : ""} aria-label="Следующий месяц">›</button>
+            </div>
+          </div>
+          <div class="weekdays">${WEEKDAYS.map((w) => `<span>${w}</span>`).join("")}</div>
+          <div class="days-grid">${cells}</div>
+          <div class="cal-legend">
+            <span class="legend-item"><i class="legend-dot free"></i>Свободно</span>
+            <span class="legend-item"><i class="legend-dot busy"></i>Занято</span>
+          </div>
+        </div>`;
+    }
+
+    function buildThreeMonthsHtml(placeId) {
       const ref = new Date(state.todayStr + "T00:00:00");
       const startYear = ref.getFullYear();
       const startMonth = ref.getMonth();
@@ -1382,27 +1371,7 @@
         const dt = new Date(startYear, startMonth + offset, 1);
         const y = dt.getFullYear();
         const m = dt.getMonth();
-        const daysInMonth = new Date(y, m + 1, 0).getDate();
-        const firstDow = (dt.getDay() + 6) % 7;
-
-        let cells = "";
-        for (let e = 0; e < firstDow; e++) cells += `<span class="day-cell empty"></span>`;
-
-        for (let d = 1; d <= daysInMonth; d++) {
-          const iso = toIso(y, m, d);
-          if (iso < state.todayStr) {
-            cells += `<span class="day-cell past">${d}</span>`;
-          } else {
-            const busy = isDayBusyForScope(items, scopePlaceId, iso);
-            if (busy) {
-              cells += `<span class="day-cell busy" title="Занято">${d}</span>`;
-            } else {
-              const sel = selectedIso === iso ? "selected" : "";
-              cells += `<button type="button" class="day-cell free ${sel}" ${onSelectAttr}="${iso}" title="Свободно">${d}</button>`;
-            }
-          }
-        }
-
+        const cells = buildSingleMonthCells(placeId, y, m, "data-detail-date");
         html += `
           <div class="month-card">
             <div class="month-title">${MONTH_NAMES[m]} ${y}</div>
@@ -1440,7 +1409,6 @@
       el.querySelectorAll(".tab").forEach((btn) => {
         btn.onclick = () => {
           state.activeCategory = btn.dataset.cat;
-          state.calendarPlaceId = "all";
           state.pickedDate = "";
           renderAllCategoryViews();
         };
@@ -1472,7 +1440,8 @@
             <div class="card-body">
               <h3 class="card-title">${escapeHtml(item.title)}</h3>
               <p class="card-subtitle">${escapeHtml(item.subtitle)}</p>
-              <div class="card-more-hint">Подробнее и свободные даты →</div>
+              <div class="card-more-hint">Подробнее и календарь на 3 месяца →</div>
+              ${buildCardMonthHtml(item.id)}
               <div class="card-footer">
                 <div class="price">${fmtPrice(item.price)} <span>/ ${escapeHtml(item.unit)}</span></div>
                 <button type="button" class="btn-buy" data-buy-id="${escapeHtml(item.id)}">Купить</button>
@@ -1486,108 +1455,39 @@
         card.onclick = () => openDetail(card.dataset.openId);
       });
 
+      el.querySelectorAll("[data-cal-box]").forEach((box) => {
+        box.onclick = (e) => e.stopPropagation();
+      });
+
+      el.querySelectorAll("button[data-cal-step]").forEach((btn) => {
+        btn.onclick = (e) => {
+          e.stopPropagation();
+          const [pid, delta] = btn.dataset.calStep.split("|");
+          const cur = state.cardMonthOffset[pid] || 0;
+          state.cardMonthOffset[pid] = Math.max(0, Math.min(2, cur + Number(delta)));
+          renderCatalogCards();
+        };
+      });
+
+      el.querySelectorAll("button[data-card-date]").forEach((btn) => {
+        btn.onclick = (e) => {
+          e.stopPropagation();
+          const [pid, iso] = btn.dataset.cardDate.split("|");
+          openBuy(pid, iso);
+        };
+      });
+
       el.querySelectorAll("button[data-buy-id]").forEach((btn) => {
         btn.onclick = (e) => {
           e.stopPropagation();
-          openBuy(btn.dataset.buyId, state.pickedDate || "");
+          openBuy(btn.dataset.buyId, "");
         };
       });
-    }
-
-    function renderCategoryCalendar() {
-      const list = getCategoryItems();
-      const scopeEl = document.getElementById("calendarScope");
-      const calEl = document.getElementById("categoryCalendar");
-      const panelEl = document.getElementById("selectedDayPanel");
-
-      if (!list.length) {
-        scopeEl.innerHTML = "";
-        calEl.innerHTML = "";
-        panelEl.innerHTML = "";
-        return;
-      }
-
-      if (list.length === 1) {
-        state.calendarPlaceId = list[0].id;
-        scopeEl.innerHTML = "";
-      } else {
-        scopeEl.innerHTML =
-          `<button class="scope-btn ${state.calendarPlaceId === "all" ? "active" : ""}" data-scope="all">Все (${escapeHtml(state.activeCategory)})</button>` +
-          list
-            .map(
-              (i) =>
-                `<button class="scope-btn ${state.calendarPlaceId === i.id ? "active" : ""}" data-scope="${escapeHtml(i.id)}">${escapeHtml(i.title)}</button>`
-            )
-            .join("");
-
-        scopeEl.querySelectorAll(".scope-btn").forEach((btn) => {
-          btn.onclick = () => {
-            state.calendarPlaceId = btn.dataset.scope;
-            state.pickedDate = "";
-            renderCategoryCalendar();
-          };
-        });
-      }
-
-      calEl.innerHTML = buildThreeMonthsHtml({
-        items: list,
-        scopePlaceId: state.calendarPlaceId,
-        selectedIso: state.pickedDate,
-        onSelectAttr: "data-cat-date",
-      });
-
-      calEl.querySelectorAll("button[data-cat-date]").forEach((btn) => {
-        btn.onclick = () => {
-          const iso = btn.dataset.catDate;
-          state.pickedDate = iso;
-          if (state.calendarPlaceId !== "all") {
-            openBuy(state.calendarPlaceId, iso);
-          } else {
-            renderCategoryCalendar();
-          }
-        };
-      });
-
-      if (state.pickedDate && state.calendarPlaceId === "all") {
-        const freeItems = list.filter((i) => !isPlaceBusy(i.id, state.pickedDate));
-        panelEl.innerHTML = `
-          <div class="day-picker-panel">
-            <div class="day-picker-head">
-              <span class="day-picker-title">Свободно на ${formatRuDate(state.pickedDate)}:</span>
-              <button type="button" class="close-btn" id="clearPickedDay" aria-label="Закрыть">×</button>
-            </div>
-            <div class="day-picker-list">
-              ${freeItems
-                .map(
-                  (i) => `
-                <div class="day-picker-row">
-                  <div>
-                    <strong>${escapeHtml(i.title)}</strong>
-                    <small>${fmtPrice(i.price)} / ${escapeHtml(i.unit)} · ${escapeHtml(i.guests)}</small>
-                  </div>
-                  <button type="button" class="btn-buy" data-day-buy="${escapeHtml(i.id)}">Купить</button>
-                </div>`
-                )
-                .join("")}
-            </div>
-          </div>`;
-
-        document.getElementById("clearPickedDay").onclick = () => {
-          state.pickedDate = "";
-          renderCategoryCalendar();
-        };
-        panelEl.querySelectorAll("button[data-day-buy]").forEach((b) => {
-          b.onclick = () => openBuy(b.dataset.dayBuy, state.pickedDate);
-        });
-      } else {
-        panelEl.innerHTML = "";
-      }
     }
 
     function renderAllCategoryViews() {
       renderCategoryTabs();
       renderCatalogCards();
-      renderCategoryCalendar();
     }
 
     /* ================= DETAIL VIEW ================= */
@@ -1614,17 +1514,12 @@
       document.getElementById("detailPrice").innerHTML = `${fmtPrice(item.price)} <span>/ ${escapeHtml(item.unit)}</span>`;
 
       const detailCal = document.getElementById("detailCalendar");
-      detailCal.innerHTML = buildThreeMonthsHtml({
-        items: [item],
-        scopePlaceId: item.id,
-        selectedIso: state.pickedDate,
-        onSelectAttr: "data-detail-date",
-      });
+      detailCal.innerHTML = buildThreeMonthsHtml(item.id);
       detailCal.querySelectorAll("button[data-detail-date]").forEach((btn) => {
         btn.onclick = () => {
-          const iso = btn.dataset.detailDate;
+          const [pid, iso] = btn.dataset.detailDate.split("|");
           closeDetail();
-          openBuy(item.id, iso);
+          openBuy(pid, iso);
         };
       });
 
