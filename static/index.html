@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Лесная заводь — Бронирование</title>
+  <!-- MAX Bridge SDK -->
+  <script src="https://st.max.ru/js/max-web-app.js" defer></script>
+  <style>
+    :root {
+      --bg: #f4f5f0;
+      --surface: #ffffff;
+      --text: #1c241e;
+      --muted: #667068;
+      --accent: #2c6e49;
+      --accent-dark: #205236;
+      --border: #e3e7e0;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 32px;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1d4630 0%, #2c6e49 100%);
+      color: #fff;
+      padding: 20px 16px 24px;
+      border-radius: 0 0 24px 24px;
+    }
+
+    header h1 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    header p {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      padding: 14px 16px 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .filters::-webkit-scrollbar { display: none; }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .grid {
+      display: grid;
+      gap: 14px;
+      padding: 10px 16px;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+    }
+
+    .card-cover {
+      height: 112px;
+      padding: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      color: #fff;
+    }
+
+    .badge {
+      background: rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(6px);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .guests {
+      font-size: 12px;
+      background: rgba(0, 0, 0, 0.25);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .card-body {
+      padding: 14px;
+    }
+
+    .card-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .card-subtitle {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+
+    .features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .feature {
+      font-size: 12px;
+      background: var(--bg);
+      color: var(--text);
+      padding: 4px 8px;
+      border-radius: 8px;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .price {
+      font-size: 18px;
+      font-weight: 800;
+    }
+    .price span {
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    .btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:active { background: var(--accent-dark); transform: scale(0.98); }
+
+    /* Модальное окно бронирования */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.48);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 100;
+    }
+    .overlay.open { display: flex; }
+
+    .sheet {
+      background: var(--surface);
+      width: 100%;
+      max-width: 520px;
+      border-radius: 22px 22px 0 0;
+      padding: 20px 16px 28px;
+      animation: slideUp 0.2s ease-out;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(40px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .sheet-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .sheet-title { font-size: 18px; font-weight: 700; }
+
+    .close-btn {
+      background: var(--bg);
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .field { margin-bottom: 12px; }
+    .field label {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .field input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-size: 15px;
+      background: var(--bg);
+    }
+
+    .summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0 16px;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .btn-full {
+      width: 100%;
+      padding: 14px;
+      font-size: 15px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>База отдыха «Лесная заводь»</h1>
+    <p>Выберите место и перейдите к оплате в боте</p>
+  </header>
+
+  <div class="filters" id="filters"></div>
+  <main class="grid" id="catalog"></main>
+
+  <div class="overlay" id="overlay">
+    <div class="sheet">
+      <div class="sheet-head">
+        <div class="sheet-title" id="sheetTitle">Бронирование</div>
+        <button class="close-btn" id="closeSheet" aria-label="Закрыть">×</button>
+      </div>
+
+      <div class="field">
+        <label for="dateInput">Дата заезда</label>
+        <input type="date" id="dateInput" />
+      </div>
+
+      <div class="field">
+        <label for="qtyInput" id="qtyLabel">Количество</label>
+        <input type="number" id="qtyInput" min="1" max="14" value="1" />
+      </div>
+
+      <div class="summary">
+        <span>Итого:</span>
+        <span id="totalPrice">0 ₽</span>
+      </div>
+
+      <button class="btn btn-full" id="payBtn">Оплатить в боте</button>
+    </div>
+  </div>
+
+  <script>
+    let allItems = [];
+    let botUsername = "your_bot_username";
+    let activeCategory = "Все";
+    let selectedItem = null;
+
+    const fmtPrice = (n) => new Intl.NumberFormat("ru-RU").format(n) + " ₽";
+
+    function initDate() {
+      const today = new Date();
+      today.setDate(today.getDate() + 1);
+      const iso = today.toISOString().split("T")[0];
+      const input = document.getElementById("dateInput");
+      input.min = iso;
+      input.value = iso;
+    }
+
+    function renderFilters() {
+      const cats = ["Все", ...new Set(allItems.map((i) => i.category))];
+      const el = document.getElementById("filters");
+      el.innerHTML = cats
+        .map(
+          (c) =>
+            `<button class="chip ${c === activeCategory ? "active" : ""}" data-cat="${c}">${c}</button>`
+        )
+        .join("");
+
+      el.querySelectorAll(".chip").forEach((btn) => {
+        btn.onclick = () => {
+          activeCategory = btn.dataset.cat;
+          renderFilters();
+          renderCatalog();
+        };
+      });
+    }
+
+    function renderCatalog() {
+      const list =
+        activeCategory === "Все"
+          ? allItems
+          : allItems.filter((i) => i.category === activeCategory);
+
+      const el = document.getElementById("catalog");
+      el.innerHTML = list
+        .map(
+          (item) => `
+          <article class="card">
+            <div class="card-cover" style="background:${item.accent}">
+              <span class="badge">${item.badge}</span>
+              <span class="guests">${item.guests}</span>
+            </div>
+            <div class="card-body">
+              <div class="card-title">${item.title}</div>
+              <div class="card-subtitle">${item.subtitle}</div>
+              <div class="features">
+                ${item.features.map((f) => `<span class="feature">${f}</span>`).join("")}
+              </div>
+              <div class="card-footer">
+                <div class="price">${fmtPrice(item.price)} <span>/ ${item.unit}</span></div>
+                <button class="btn" data-id="${item.id}">Оплатить</button>
+              </div>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+
+      el.querySelectorAll("button[data-id]").forEach((btn) => {
+        btn.onclick = () => openSheet(btn.dataset.id);
+      });
+    }
+
+    function updateSummary() {
+      if (!selectedItem) return;
+      const qty = Math.max(1, parseInt(document.getElementById("qtyInput").value || "1", 10));
+      document.getElementById("totalPrice").textContent = fmtPrice(selectedItem.price * qty);
+    }
+
+    function openSheet(id) {
+      selectedItem = allItems.find((i) => i.id === id);
+      if (!selectedItem) return;
+
+      document.getElementById("sheetTitle").textContent = selectedItem.title;
+      document.getElementById("qtyLabel").textContent = `Количество (${selectedItem.unit})`;
+      document.getElementById("qtyInput").value = "1";
+      updateSummary();
+      document.getElementById("overlay").classList.add("open");
+    }
+
+    function closeSheet() {
+      document.getElementById("overlay").classList.remove("open");
+    }
+
+    document.getElementById("closeSheet").onclick = closeSheet;
+    document.getElementById("overlay").onclick = (e) => {
+      if (e.target.id === "overlay") closeSheet();
+    };
+    document.getElementById("qtyInput").oninput = updateSummary;
+
+    document.getElementById("payBtn").onclick = () => {
+      if (!selectedItem) return;
+      const dateVal = document.getElementById("dateInput").value;
+      const qtyVal = Math.max(1, parseInt(document.getElementById("qtyInput").value || "1", 10));
+      const payload = `pay_${selectedItem.id}_${dateVal}_${qtyVal}`;
+      const botUrl = `https://max.ru/${botUsername}?start=${encodeURIComponent(payload)}`;
+
+      if (window.WebApp && typeof window.WebApp.openMaxLink === "function") {
+        window.WebApp.openMaxLink(botUrl);
+      } else {
+        window.open(botUrl, "_blank");
+      }
+    };
+
+    async function bootstrap() {
+      initDate();
+      if (window.WebApp && typeof window.WebApp.ready === "function") {
+        window.WebApp.ready();
+      }
+      const res = await fetch("/api/catalog");
+      const data = await res.json();
+      botUsername = data.bot_username || botUsername;
+      allItems = data.items || [];
+      renderFilters();
+      renderCatalog();
+    }
+
+    bootstrap();
+  </script>
+</body>
+</html>
