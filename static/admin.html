@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Админка — Лесная заводь</title>
+  <style>
+    :root {
+      --pine: #15231b;
+      --pine-hover: #253d2e;
+      --linen: #f5f1e8;
+      --paper: #fbf9f4;
+      --ink: #18211b;
+      --muted: #5d6860;
+      --line: rgba(24, 33, 27, 0.12);
+      --free-bg: #dcf0e1;
+      --free-border: #b3dbbd;
+      --free-text: #164e2b;
+      --busy-bg: #fae0e0;
+      --busy-border: #efc0c0;
+      --busy-text: #962727;
+      --warn-bg: #fbf1d8;
+      --warn-border: #e5cd8d;
+      --warn-text: #6e5210;
+      --serif: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--sans);
+      background: var(--linen);
+      color: var(--ink);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* LOGIN SCREEN */
+    .login-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: var(--pine);
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 380px;
+      background: var(--paper);
+      border-radius: 20px;
+      padding: 28px 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .login-card h1 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 26px;
+      margin-bottom: 6px;
+    }
+
+    .login-card p {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    /* SHELL */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--pine);
+      color: var(--linen);
+      padding: 14px 18px;
+    }
+
+    .topbar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .topbar-title {
+      font-family: var(--serif);
+      font-size: 20px;
+      letter-spacing: 0.01em;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .link-light {
+      color: rgba(245, 241, 232, 0.85);
+      text-decoration: none;
+      font-size: 13px;
+      padding: 6px 12px;
+      border: 1px solid rgba(245, 241, 232, 0.22);
+      border-radius: 999px;
+      background: transparent;
+      cursor: pointer;
+    }
+    .link-light:hover { background: rgba(255, 255, 255, 0.1); }
+
+    .nav {
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 56px;
+      z-index: 20;
+    }
+
+    .nav-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 18px;
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-inner::-webkit-scrollbar { display: none; }
+
+    .nav-tab {
+      position: relative;
+      background: none;
+      border: none;
+      padding: 13px 0;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .nav-tab.active {
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .nav-tab.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: var(--pine);
+    }
+
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 20px 18px 60px;
+    }
+
+    .banner-warn {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      margin-bottom: 16px;
+      line-height: 1.45;
+    }
+
+    .section-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .section-bar h2 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 24px;
+    }
+
+    /* CONTROLS */
+    .btn {
+      background: var(--pine);
+      color: var(--linen);
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--pine-hover); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .btn-ghost {
+      background: var(--paper);
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+    .btn-ghost:hover { background: var(--linen); }
+
+    .btn-green {
+      background: var(--free-bg);
+      color: var(--free-text);
+      border: 1px solid var(--free-border);
+    }
+    .btn-red {
+      background: var(--busy-bg);
+      color: var(--busy-text);
+      border: 1px solid var(--busy-border);
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 12.5px;
+      border-radius: 8px;
+    }
+
+    .input, select, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--linen);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 14px;
+    }
+
+    textarea { min-height: 92px; resize: vertical; }
+
+    .field { margin-bottom: 12px; }
+    .field label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .chip {
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--pine);
+      border-color: var(--pine);
+      color: var(--linen);
+    }
+
+    /* CARDS & LISTS */
+    .stack { display: grid; gap: 12px; }
+
+    .panel {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .item-title {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .item-sub {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .status-pill {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .st-pending { background: var(--warn-bg); color: var(--warn-text); border: 1px solid var(--warn-border); }
+    .st-paid { background: var(--free-bg); color: var(--free-text); border: 1px solid var(--free-border); }
+    .st-cancelled { background: var(--busy-bg); color: var(--busy-text); border: 1px solid var(--busy-border); }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+
+    .thumb-row {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .thumb {
+      width: 78px;
+      height: 58px;
+      border-radius: 10px;
+      object-fit: cover;
+      background: var(--pine);
+      flex-shrink: 0;
+    }
+
+    /* CALENDAR */
+    .months-grid {
+      display: grid;
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .month-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .month-title {
+      font-family: var(--serif);
+      font-size: 17px;
+      margin-bottom: 10px;
+      text-transform: capitalize;
+    }
+
+    .weekdays, .days-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+    }
+
+    .weekdays span {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      padding-bottom: 4px;
+    }
+
+    .day {
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .day.empty { visibility: hidden; pointer-events: none; }
+    .day.past { color: rgba(24, 33, 27, 0.28); background: transparent; cursor: default; font-weight: 400; }
+    .day.free { background: var(--free-bg); border-color: var(--free-border); color: var(--free-text); }
+    .day.blocked { background: var(--busy-bg); border-color: var(--busy-border); color: var(--busy-text); }
+    .day.booked { background: #e8b4b4; border-color: #d68e8e; color: #701616; cursor: not-allowed; }
+
+    /* MODAL */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(14, 24, 18, 0.56);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .overlay.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 540px;
+      max-height: 92dvh;
+      overflow-y: auto;
+      background: var(--paper);
+      border-radius: 18px;
+      padding: 20px;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .modal-head h3 { font-family: var(--serif); font-weight: 400; font-size: 22px; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--pine);
+      color: var(--linen);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+      display: none;
+      z-index: 200;
+    }
+    .toast.show { display: block; }
+
+    .hidden { display: none !important; }
+
+    @media (min-width: 720px) {
+      .months-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ЭКРАН ВХОДА -->
+  <div class="login-wrap hidden" id="loginView">
+    <form class="login-card" id="loginForm">
+      <h1>Лесная заводь</h1>
+      <p>Вход в панель управления базой отдыха</p>
+      <div class="field">
+        <label for="pwdInput">Пароль администратора</label>
+        <input class="input" type="password" id="pwdInput" placeholder="Введите пароль" required />
+      </div>
+      <div id="loginErr" style="color:#962727;font-size:13px;margin-bottom:10px;"></div>
+      <button type="submit" class="btn" style="width:100%;">Войти</button>
+    </form>
+  </div>
+
+  <!-- ПАНЕЛЬ УПРАВЛЕНИЯ -->
+  <div class="hidden" id="appView">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="topbar-title">Лесная заводь · Админка</div>
+        <div class="topbar-actions">
+          <a href="/" target="_blank" class="link-light">Открыть сайт ↗</a>
+          <button type="button" class="link-light" id="logoutBtn">Выйти</button>
+        </div>
+      </div>
+    </header>
+
+    <nav class="nav">
+      <div class="nav-inner" id="navTabs">
+        <button class="nav-tab active" data-tab="bookings">Бронирования</button>
+        <button class="nav-tab" data-tab="calendar">Календарь</button>
+        <button class="nav-tab" data-tab="places">Объекты</button>
+        <button class="nav-tab" data-tab="categories">Категории и контакты</button>
+      </div>
+    </nav>
+
+    <main class="wrap">
+      <div class="banner-warn hidden" id="pwdBanner">
+        Сейчас используется временный пароль <strong>admin123</strong>. Добавьте переменную окружения <code>ADMIN_PASSWORD</code> в настройках Bothost, чтобы защитить админку.
+      </div>
+
+      <!-- ВКЛАДКА 1: БРОНИРОВАНИЯ -->
+      <section id="tab-bookings">
+        <div class="section-bar">
+          <h2>Бронирования</h2>
+          <button type="button" class="btn" id="openManualBookingBtn">+ Добавить бронь</button>
+        </div>
+        <div class="chips" id="bookingFilters">
+          <button class="chip active" data-status="all">Все</button>
+          <button class="chip" data-status="pending">Ожидают</button>
+          <button class="chip" data-status="paid">Оплачено</button>
+          <button class="chip" data-status="cancelled">Отменено</button>
+        </div>
+        <div class="stack" id="bookingsList"></div>
+      </section>
+
+      <!-- ВКЛАДКА 2: КАЛЕНДАРЬ -->
+      <section id="tab-calendar" class="hidden">
+        <div class="section-bar">
+          <h2>Календарь (3 месяца)</h2>
+        </div>
+        <div class="panel">
+          <div class="field" style="margin-bottom:8px;">
+            <label for="calPlaceSelect">Объект</label>
+            <select id="calPlaceSelect"></select>
+          </div>
+          <p class="item-sub">
+            Нажмите на зелёную дату, чтобы закрыть её вручную (станет красной). Повторный клик откроет дату обратно.
+            Тёмно-красные даты заняты подтверждёнными бронями (меняются во вкладке «Бронирования»).
+          </p>
+        </div>
+        <div class="months-grid" id="adminCalendar"></div>
+      </section>
+
+      <!-- ВКЛАДКА 3: ОБЪЕКТЫ -->
+      <section id="tab-places" class="hidden">
+        <div class="section-bar">
+          <h2>Объекты каталога</h2>
+          <button type="button" class="btn" id="addPlaceBtn">+ Добавить объект</button>
+        </div>
+        <div class="stack" id="placesList"></div>
+      </section>
+
+      <!-- ВКЛАДКА 4: КАТЕГОРИИ И КОНТАКТЫ -->
+      <section id="tab-categories" class="hidden">
+        <div class="section-bar">
+          <h2>Категории</h2>
+        </div>
+        <div class="panel" style="margin-bottom:14px;">
+          <form id="addCatForm" style="display:flex;gap:8px;">
+            <input class="input" id="newCatName" placeholder="Новая категория, например: Чан или Прокат" required />
+            <button type="submit" class="btn" style="white-space:nowrap;">Добавить</button>
+          </form>
+        </div>
+        <div class="stack" id="categoriesList" style="margin-bottom:28px;"></div>
+
+        <div class="section-bar">
+          <h2>Контакты и текст оплаты</h2>
+        </div>
+        <form class="panel" id="settingsForm">
+          <div class="row-2">
+            <div class="field">
+              <label for="setSiteTitle">Название базы</label>
+              <input class="input" id="setSiteTitle" />
+            </div>
+            <div class="field">
+              <label for="setPhone">Телефон администратора</label>
+              <input class="input" id="setPhone" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="setHeroDesc">Приветственный текст на главной</label>
+            <textarea id="setHeroDesc"></textarea>
+          </div>
+          <div class="field">
+            <label for="setPayInfo">Текст после нажатия «Купить» (инструкция / реквизиты)</label>
+            <textarea id="setPayInfo"></textarea>
+          </div>
+          <button type="submit" class="btn">Сохранить настройки</button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <!-- МОДАЛКА: ДОБАВИТЬ/РЕДАКТИРОВАТЬ ОБЪЕКТ -->
+  <div class="overlay" id="placeModal">
+    <form class="modal" id="placeForm">
+      <div class="modal-head">
+        <h3 id="placeModalTitle">Объект</h3>
+        <button type="button" class="btn btn-ghost btn-sm" id="closePlaceModal">Закрыть</button>
+      </div>
+      <input type="hidden" id="pId" />
+
+      <div class="row-2">
+        <div class="field">
+          <label for="pCategory">Категория</label>
+          <select id="pCategory" required></select>
+        </div>
+        <div class="field">
+          <label for="pBadge">Метка (необяз.)</label>
+          <input class="input" id="pBadge" placeholder="Хит / Новинка" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="pTitle">Название</label>
+        <input class="input" id="pTitle" placeholder="Домик A-Frame у леса" required />
+      </div>
+
+      <div class="row-2">
+        <div class="field">
+          <label for="pPrice">Цена (₽)</label>
+          <input class="input" type="number" id="pPrice" min="0" required />
+        </div>
+        <div class="field">
+          <label for="pUnit">За что</label>
+          <select id="pUnit">
+            <option value="сут.">сут.</option>
+            <option value="день">день</option>
+            <option value="час">час</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div class="field">
+          <label for="pGuests">Вместимость</label>
+          <input class="input" id="pGuests" placeholder="до 4 гостей" />
+        </div>
+        <div class="field">
+          <label for="pCheckIn">Заезд / условия</label>
+          <input class="input" id="pCheckIn" placeholder="Заезд с 14:00 · Выезд до 12:00" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="pSubtitle">Краткое описание (в списке)</label>
+        <input class="input" id="pSubtitle" placeholder="Короткая строка для карточки в списке" />
+      </div>
+
+      <div class="field">
+        <label for="pDesc">Подробное описание (открывается по клику)</label>
+        <textarea id="pDesc" placeholder="Полное описание домика, спальных мест, территории..."></textarea>
+      </div>
+
+      <div class="field">
+        <label for="pFeatures">Удобства (через запятую)</label>
+        <input class="input" id="pFeatures" placeholder="Wi-Fi, Кухня, Мангал, Терраса" />
+      </div>
+
+      <div class="field">
+        <label for="pPhotoFile">Фотография (сохраняется в PostgreSQL)</label>
+        <input class="input" type="file" id="pPhotoFile" accept="image/*" />
+        <input type="hidden" id="pImageUrl" />
+        <div id="pPhotoPreview" style="margin-top:8px;"></div>
+      </div>
+
+      <div class="row-2" style="align-items:center;margin-bottom:14px;">
+        <label style="display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer;">
+          <input type="checkbox" id="pActive" checked /> Показывать на сайте
+        </label>
+        <div class="field" style="margin:0;">
+          <label for="pSort">Порядок</label>
+          <input class="input" type="number" id="pSort" value="0" />
+        </div>
+      </div>
+
+      <button type="submit" class="btn" style="width:100%;">Сохранить объект</button>
+    </form>
+  </div>
+
+  <!-- МОДАЛКА: ДОБАВИТЬ БРОНЬ ВРУЧНУЮ -->
+  <div class="overlay" id="bookingModal">
+    <form class="modal" id="manualBookingForm">
+      <div class="modal-head">
+        <h3>Новая бронь вручную</h3>
+        <button type="button" class="btn btn-ghost btn-sm" id="closeBookingModal">Закрыть</button>
+      </div>
+      <div class="field">
+        <label for="mbPlace">Объект</label>
+        <select id="mbPlace" required></select>
+      </div>
+      <div class="row-2">
+        <div class="field">
+          <label for="mbDate">Дата заезда</label>
+          <input class="input" type="date" id="mbDate" required />
+        </div>
+        <div class="field">
+          <label for="mbQty">Кол-во (сут./дн./ч.)</label>
+          <input class="input" type="number" id="mbQty" min="1" max="30" value="1" required />
+        </div>
+      </div>
+      <div class="row-2">
+        <div class="field">
+          <label for="mbName">Имя гостя</label>
+          <input class="input" id="mbName" placeholder="Иван" />
+        </div>
+        <div class="field">
+          <label for="mbPhone">Телефон</label>
+          <input class="input" id="mbPhone" placeholder="+7..." />
+        </div>
+      </div>
+      <div class="field">
+        <label for="mbStatus">Статус</label>
+        <select id="mbStatus">
+          <option value="paid">Оплачено (сразу закрывает даты красным)</option>
+          <option value="pending">Ожидает подтверждения</option>
+        </select>
+      </div>
+      <button type="submit" class="btn" style="width:100%;">Создать бронь</button>
+    </form>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const MONTH_NAMES = [
+      "январь", "февраль", "март", "апрель", "май", "июнь",
+      "июль", "август", "сентябрь", "октябрь", "ноябрь", "декабрь"
+    ];
+    const WEEKDAYS = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"];
+
+    const S = {
+      tab: "bookings",
+      bookingFilter: "all",
+      calPlaceId: "",
+      today: "",
+      categories: [],
+      places: [],
+      bookings: [],
+      busy: {},
+      settings: {},
+    };
+
+    const fmtPrice = (n) => new Intl.NumberFormat("ru-RU").format(n) + " ₽";
+    const pad2 = (n) => String(n).padStart(2, "0");
+    const toIso = (y, m, d) => `${y}-${pad2(m + 1)}-${pad2(d)}`;
+    const esc = (str) => String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    async function api(url, opts = {}) {
+      const res = await fetch(url, opts);
+      if (res.status === 401) {
+        showLogin();
+        throw new Error("Нужно войти заново");
+      }
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.detail || "Ошибка запроса");
+      return data;
+    }
+
+    function showLogin() {
+      document.getElementById("loginView").classList.remove("hidden");
+      document.getElementById("appView").classList.add("hidden");
+    }
+
+    function showApp() {
+      document.getElementById("loginView").classList.add("hidden");
+      document.getElementById("appView").classList.remove("hidden");
+    }
+
+    async function loadState() {
+      const data = await api("/api/admin/state");
+      S.today = data.today;
+      S.categories = data.categories || [];
+      S.places = data.places || [];
+      S.bookings = data.bookings || [];
+      S.busy = data.busy || {};
+      S.settings = data.settings || {};
+
+      document.getElementById("pwdBanner").classList.toggle("hidden", !data.is_default_password);
+      if (!S.calPlaceId && S.places.length) S.calPlaceId = S.places[0].id;
+
+      renderBookings();
+      renderCalendarTab();
+      renderPlaces();
+      renderCategories();
+      renderSettings();
+    }
+
+    /* ========== BOOKINGS ========== */
+    function statusLabel(st) {
+      if (st === "paid") return `<span class="status-pill st-paid">Оплачено</span>`;
+      if (st === "cancelled") return `<span class="status-pill st-cancelled">Отменено</span>`;
+      return `<span class="status-pill st-pending">Ожидает</span>`;
+    }
+
+    function renderBookings() {
+      const list = S.bookingFilter === "all"
+        ? S.bookings
+        : S.bookings.filter((b) => b.status === S.bookingFilter);
+
+      const el = document.getElementById("bookingsList");
+      if (!list.length) {
+        el.innerHTML = `<div class="panel item-sub">Заявок пока нет.</div>`;
+        return;
+      }
+
+      el.innerHTML = list.map((b) => `
+        <div class="panel">
+          <div class="item-head">
+            <div>
+              <div class="item-title">#${b.id} · ${esc(b.place_title)}</div>
+              <div class="item-sub">
+                Дата: <strong>${esc(b.check_in)}</strong> · ${b.qty} ${esc(b.place_unit)} · <strong>${fmtPrice(b.total_price)}</strong><br/>
+                Гость: ${esc(b.guest_name || "Без имени")} ${b.phone ? `· <a href="tel:${esc(b.phone)}" style="color:inherit;font-weight:600;">${esc(b.phone)}</a>` : ""}
+              </div>
+            </div>
+            ${statusLabel(b.status)}
+          </div>
+          <div class="actions">
+            ${b.status !== "paid" ? `<button class="btn btn-green btn-sm" data-bst="${b.id}:paid">Подтвердить оплату</button>` : ""}
+            ${b.status !== "cancelled" ? `<button class="btn btn-ghost btn-sm" data-bst="${b.id}:cancelled">Отменить</button>` : ""}
+            <button class="btn btn-red btn-sm" data-bdel="${b.id}">Удалить</button>
+          </div>
+        </div>
+      `).join("");
+
+      el.querySelectorAll("[data-bst]").forEach((btn) => {
+        btn.onclick = async () => {
+          const [id, status] = btn.dataset.bst.split(":");
+          await api(`/api/admin/bookings/${id}`, {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ status }),
+          });
+          toast(status === "paid" ? "Оплата подтверждена, даты закрыты" : "Заявка отменена");
+          await loadState();
+        };
+      });
+
+      el.querySelectorAll("[data-bdel]").forEach((btn) => {
+        btn.onclick = async () => {
+          if (!confirm("Удалить эту бронь?")) return;
+          await api(`/api/admin/bookings/${btn.dataset.bdel}`, { method: "DELETE" });
+          toast("Удалено");
+          await loadState();
+        };
+      });
+    }
+
+    /* ========== CALENDAR ========== */
+    function renderCalendarTab() {
+      const sel = document.getElementById("calPlaceSelect");
+      sel.innerHTML = S.places.map((p) => `<option value="${esc(p.id)}" ${p.id === S.calPlaceId ? "selected" : ""}>${esc(p.category)} — ${esc(p.title)}</option>`).join("");
+      sel.onchange = () => {
+        S.calPlaceId = sel.value;
+        renderAdminMonths();
+      };
+      renderAdminMonths();
+    }
+
+    function renderAdminMonths() {
+      const wrap = document.getElementById("adminCalendar");
+      if (!S.calPlaceId) {
+        wrap.innerHTML = `<div class="panel item-sub">Сначала добавьте объект.</div>`;
+        return;
+      }
+
+      const placeBusy = S.busy[S.calPlaceId] || {};
+      const ref = new Date(S.today + "T00:00:00");
+      const sy = ref.getFullYear();
+      const sm = ref.getMonth();
+      let html = "";
+
+      for (let off = 0; off < 3; off++) {
+        const dt = new Date(sy, sm + off, 1);
+        const y = dt.getFullYear();
+        const m = dt.getMonth();
+        const daysCount = new Date(y, m + 1, 0).getDate();
+        const firstDow = (dt.getDay() + 6) % 7;
+
+        let cells = "";
+        for (let e = 0; e < firstDow; e++) cells += `<span class="day empty"></span>`;
+        for (let d = 1; d <= daysCount; d++) {
+          const iso = toIso(y, m, d);
+          if (iso < S.today) {
+            cells += `<span class="day past">${d}</span>`;
+          } else {
+            const kind = placeBusy[iso];
+            if (kind === "booked") {
+              cells += `<span class="day booked" title="Занято оплаченной бронью">${d}</span>`;
+            } else if (kind === "blocked") {
+              cells += `<button type="button" class="day blocked" data-toggle-day="${iso}" title="Закрыто вручную — нажмите, чтобы открыть">${d}</button>`;
+            } else {
+              cells += `<button type="button" class="day free" data-toggle-day="${iso}" title="Свободно — нажмите, чтобы закрыть">${d}</button>`;
+            }
+          }
+        }
+
+        html += `
+          <div class="month-card">
+            <div class="month-title">${MONTH_NAMES[m]} ${y}</div>
+            <div class="weekdays">${WEEKDAYS.map((w) => `<span>${w}</span>`).join("")}</div>
+            <div class="days-grid">${cells}</div>
+          </div>`;
+      }
+
+      wrap.innerHTML = html;
+      wrap.querySelectorAll("[data-toggle-day]").forEach((btn) => {
+        btn.onclick = async () => {
+          const day = btn.dataset.toggleDay;
+          const res = await api("/api/admin/calendar/toggle", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ place_id: S.calPlaceId, day }),
+          });
+          S.busy = res.busy;
+          renderAdminMonths();
+          toast(res.blocked ? `Дата ${day} закрыта` : `Дата ${day} открыта`);
+        };
+      });
+    }
+
+    /* ========== PLACES ========== */
+    function renderPlaces() {
+      const el = document.getElementById("placesList");
+      if (!S.places.length) {
+        el.innerHTML = `<div class="panel item-sub">Объектов пока нет.</div>`;
+        return;
+      }
+
+      el.innerHTML = S.places.map((p) => `
+        <div class="panel">
+          <div class="thumb-row">
+            ${p.image_url ? `<img class="thumb" src="${esc(p.image_url)}" alt="" />` : `<div class="thumb"></div>`}
+            <div style="flex:1;">
+              <div class="item-head" style="margin-bottom:4px;">
+                <div class="item-title">${esc(p.title)}</div>
+                <span class="status-pill ${p.is_active ? "st-paid" : "st-cancelled"}">${p.is_active ? "На сайте" : "Скрыт"}</span>
+              </div>
+              <div class="item-sub">
+                ${esc(p.category)} · <strong>${fmtPrice(p.price)} / ${esc(p.unit)}</strong> · ${esc(p.guests)}<br/>
+                ${esc(p.subtitle)}
+              </div>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn btn-ghost btn-sm" data-pedit="${esc(p.id)}">Редактировать</button>
+            <button class="btn btn-red btn-sm" data-pdel="${esc(p.id)}">Удалить</button>
+          </div>
+        </div>
+      `).join("");
+
+      el.querySelectorAll("[data-pedit]").forEach((btn) => {
+        btn.onclick = () => openPlaceModal(S.places.find((x) => x.id === btn.dataset.pedit));
+      });
+
+      el.querySelectorAll("[data-pdel]").forEach((btn) => {
+        btn.onclick = async () => {
+          if (!confirm("Удалить этот объект и связанные с ним брони?")) return;
+          await api(`/api/admin/places/${encodeURIComponent(btn.dataset.pdel)}`, { method: "DELETE" });
+          toast("Объект удалён");
+          await loadState();
+        };
+      });
+    }
+
+    function renderPhotoPreview(url) {
+      const box = document.getElementById("pPhotoPreview");
+      if (!url) {
+        box.innerHTML = "";
+        return;
+      }
+      box.innerHTML = `
+        <div style="display:flex;align-items:center;gap:10px;">
+          <img src="${esc(url)}" style="width:96px;height:64px;object-fit:cover;border-radius:8px;" />
+          <button type="button" class="btn btn-ghost btn-sm" id="clearPhotoBtn">Убрать фото</button>
+        </div>`;
+      document.getElementById("clearPhotoBtn").onclick = () => {
+        document.getElementById("pImageUrl").value = "";
+        renderPhotoPreview("");
+      };
+    }
+
+    function openPlaceModal(place = null) {
+      const catSel = document.getElementById("pCategory");
+      catSel.innerHTML = S.categories.map((c) => `<option value="${esc(c.name)}">${esc(c.name)}</option>`).join("");
+
+      document.getElementById("placeModalTitle").textContent = place ? "Редактировать объект" : "Новый объект";
+      document.getElementById("pId").value = place ? place.id : "";
+      document.getElementById("pCategory").value = place ? place.category : (S.categories[0]?.name || "Домики");
+      document.getElementById("pBadge").value = place ? place.badge : "";
+      document.getElementById("pTitle").value = place ? place.title : "";
+      document.getElementById("pPrice").value = place ? place.price : 5000;
+      document.getElementById("pUnit").value = place ? place.unit : "сут.";
+      document.getElementById("pGuests").value = place ? place.guests : "до 4 гостей";
+      document.getElementById("pCheckIn").value = place ? place.check_in_info : "Заезд с 14:00 · Выезд до 12:00";
+      document.getElementById("pSubtitle").value = place ? place.subtitle : "";
+      document.getElementById("pDesc").value = place ? place.description : "";
+      document.getElementById("pFeatures").value = place ? (place.features || []).join(", ") : "";
+      document.getElementById("pImageUrl").value = place ? place.image_url : "";
+      document.getElementById("pPhotoFile").value = "";
+      document.getElementById("pActive").checked = place ? Boolean(place.is_active) : true;
+      document.getElementById("pSort").value = place ? place.sort_order : S.places.length;
+      renderPhotoPreview(place ? place.image_url : "");
+
+      document.getElementById("placeModal").classList.add("open");
+    }
+
+    /* ========== CATEGORIES & SETTINGS ========== */
+    function renderCategories() {
+      const el = document.getElementById("categoriesList");
+      el.innerHTML = S.categories.map((c) => `
+        <div class="panel" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+          <div>
+            <strong>${esc(c.name)}</strong>
+            <span class="item-sub" style="margin-left:8px;">${c.is_active ? "Показывается" : "Скрыта"}</span>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-ghost btn-sm" data-cren="${c.id}">Переименовать</button>
+            <button class="btn btn-ghost btn-sm" data-ctog="${c.id}:${c.is_active ? 0 : 1}">${c.is_active ? "Скрыть" : "Показать"}</button>
+            <button class="btn btn-red btn-sm" data-cdel="${c.id}">Удалить</button>
+          </div>
+        </div>
+      `).join("");
+
+      el.querySelectorAll("[data-cren]").forEach((btn) => {
+        btn.onclick = async () => {
+          const cat = S.categories.find((x) => x.id === Number(btn.dataset.cren));
+          const next = prompt("Новое название категории:", cat?.name || "");
+          if (!next || !next.trim()) return;
+          await api(`/api/admin/categories/${cat.id}`, {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ name: next.trim() }),
+          });
+          toast("Категория обновлена");
+          await loadState();
+        };
+      });
+
+      el.querySelectorAll("[data-ctog]").forEach((btn) => {
+        btn.onclick = async () => {
+          const [id, active] = btn.dataset.ctog.split(":");
+          await api(`/api/admin/categories/${id}`, {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ is_active: active === "1" }),
+          });
+          await loadState();
+        };
+      });
+
+      el.querySelectorAll("[data-cdel]").forEach((btn) => {
+        btn.onclick = async () => {
+          if (!confirm("Удалить эту категорию?")) return;
+          await api(`/api/admin/categories/${btn.dataset.cdel}`, { method: "DELETE" });
+          toast("Категория удалена");
+          await loadState();
+        };
+      });
+    }
+
+    function renderSettings() {
+      document.getElementById("setSiteTitle").value = S.settings.site_title || "";
+      document.getElementById("setPhone").value = S.settings.admin_phone || "";
+      document.getElementById("setHeroDesc").value = S.settings.hero_description || "";
+      document.getElementById("setPayInfo").value = S.settings.payment_info || "";
+    }
+
+    /* ========== EVENTS ========== */
+    document.getElementById("loginForm").onsubmit = async (e) => {
+      e.preventDefault();
+      const err = document.getElementById("loginErr");
+      err.textContent = "";
+      try {
+        await api("/api/admin/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ password: document.getElementById("pwdInput").value }),
+        });
+        showApp();
+        await loadState();
+      } catch (ex) {
+        err.textContent = ex.message;
+      }
+    };
+
+    document.getElementById("logoutBtn").onclick = async () => {
+      await fetch("/api/admin/logout", { method: "POST" });
+      showLogin();
+    };
+
+    document.getElementById("navTabs").querySelectorAll(".nav-tab").forEach((btn) => {
+      btn.onclick = () => {
+        S.tab = btn.dataset.tab;
+        document.querySelectorAll(".nav-tab").forEach((b) => b.classList.toggle("active", b === btn));
+        ["bookings", "calendar", "places", "categories"].forEach((name) => {
+          document.getElementById(`tab-${name}`).classList.toggle("hidden", name !== S.tab);
+        });
+      };
+    });
+
+    document.getElementById("bookingFilters").querySelectorAll(".chip").forEach((btn) => {
+      btn.onclick = () => {
+        S.bookingFilter = btn.dataset.status;
+        document.querySelectorAll("#bookingFilters .chip").forEach((b) => b.classList.toggle("active", b === btn));
+        renderBookings();
+      };
+    });
+
+    document.getElementById("addPlaceBtn").onclick = () => openPlaceModal(null);
+    document.getElementById("closePlaceModal").onclick = () => document.getElementById("placeModal").classList.remove("open");
+
+    document.getElementById("pPhotoFile").onchange = async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const fd = new FormData();
+      fd.append("file", file);
+      toast("Загружаю фото...");
+      try {
+        const res = await api("/api/admin/upload", { method: "POST", body: fd });
+        document.getElementById("pImageUrl").value = res.url;
+        renderPhotoPreview(res.url);
+        toast("Фото загружено");
+      } catch (ex) {
+        toast(ex.message);
+      }
+    };
+
+    document.getElementById("placeForm").onsubmit = async (e) => {
+      e.preventDefault();
+      const pid = document.getElementById("pId").value.trim();
+      const payload = {
+        category: document.getElementById("pCategory").value,
+        badge: document.getElementById("pBadge").value,
+        title: document.getElementById("pTitle").value,
+        price: Number(document.getElementById("pPrice").value || 0),
+        unit: document.getElementById("pUnit").value,
+        guests: document.getElementById("pGuests").value,
+        check_in_info: document.getElementById("pCheckIn").value,
+        subtitle: document.getElementById("pSubtitle").value,
+        description: document.getElementById("pDesc").value,
+        features: document.getElementById("pFeatures").value,
+        image_url: document.getElementById("pImageUrl").value,
+        is_active: document.getElementById("pActive").checked,
+        sort_order: Number(document.getElementById("pSort").value || 0),
+      };
+
+      if (pid) {
+        await api(`/api/admin/places/${encodeURIComponent(pid)}`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+      } else {
+        await api("/api/admin/places", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+      }
+      document.getElementById("placeModal").classList.remove("open");
+      toast("Объект сохранён");
+      await loadState();
+    };
+
+    document.getElementById("openManualBookingBtn").onclick = () => {
+      document.getElementById("mbPlace").innerHTML = S.places
+        .map((p) => `<option value="${esc(p.id)}">${esc(p.category)} — ${esc(p.title)} (${fmtPrice(p.price)})</option>`)
+        .join("");
+      document.getElementById("mbDate").value = S.today;
+      document.getElementById("mbQty").value = "1";
+      document.getElementById("mbName").value = "";
+      document.getElementById("mbPhone").value = "";
+      document.getElementById("bookingModal").classList.add("open");
+    };
+    document.getElementById("closeBookingModal").onclick = () => document.getElementById("bookingModal").classList.remove("open");
+
+    document.getElementById("manualBookingForm").onsubmit = async (e) => {
+      e.preventDefault();
+      await api("/api/admin/bookings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          place_id: document.getElementById("mbPlace").value,
+          check_in: document.getElementById("mbDate").value,
+          qty: Number(document.getElementById("mbQty").value || 1),
+          guest_name: document.getElementById("mbName").value,
+          phone: document.getElementById("mbPhone").value,
+          status: document.getElementById("mbStatus").value,
+        }),
+      });
+      document.getElementById("bookingModal").classList.remove("open");
+      toast("Бронь добавлена");
+      await loadState();
+    };
+
+    document.getElementById("addCatForm").onsubmit = async (e) => {
+      e.preventDefault();
+      const input = document.getElementById("newCatName");
+      await api("/api/admin/categories", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: input.value.trim(), sort_order: S.categories.length }),
+      });
+      input.value = "";
+      toast("Категория добавлена");
+      await loadState();
+    };
+
+    document.getElementById("settingsForm").onsubmit = async (e) => {
+      e.preventDefault();
+      await api("/api/admin/settings", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          values: {
+            site_title: document.getElementById("setSiteTitle").value,
+            admin_phone: document.getElementById("setPhone").value,
+            hero_description: document.getElementById("setHeroDesc").value,
+            payment_info: document.getElementById("setPayInfo").value,
+          },
+        }),
+      });
+      toast("Настройки сохранены");
+      await loadState();
+    };
+
+    async function init() {
+      const me = await fetch("/api/admin/me").then((r) => r.json());
+      if (me.authenticated) {
+        showApp();
+        await loadState();
+      } else {
+        showLogin();
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>

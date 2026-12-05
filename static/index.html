@@ -12,23 +12,24 @@
       --pine-800: #1e3227;
       --pine-700: #2c4637;
       --linen: #f5f1e8;
-      --linen-deep: #ece6d9;
+      --linen-deep: #eae3d4;
       --paper: #fbf9f4;
       --ink: #18211b;
       --ink-muted: #5d6860;
       --line: rgba(24, 33, 27, 0.11);
       --line-light: rgba(245, 241, 232, 0.16);
       --cedar: #b87b44;
-      --cedar-hover: #a06633;
+      --free-bg: #dcf0e1;
+      --free-border: #b3dbbd;
+      --free-text: #164e2b;
+      --busy-bg: #fae0e0;
+      --busy-border: #efc0c0;
+      --busy-text: #962727;
       --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
       --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     html {
       scroll-behavior: smooth;
@@ -43,6 +44,8 @@
       -webkit-tap-highlight-color: transparent;
       overflow-x: hidden;
     }
+
+    body.modal-open { overflow: hidden; }
 
     /* ================= HERO WELCOME SCREEN ================= */
     .hero {
@@ -59,7 +62,6 @@
       isolation: isolate;
     }
 
-    /* Тонкая текстура плёнки / бумаги */
     .hero::before {
       content: "";
       position: absolute;
@@ -71,7 +73,6 @@
       background-size: 16px 16px;
     }
 
-    /* Тёплое свечение окна / заката на горизонте */
     .hero-glow {
       position: absolute;
       right: -12%;
@@ -84,7 +85,6 @@
       z-index: 0;
     }
 
-    /* Атмосферная векторная сцена леса и заводи */
     .hero-scenery {
       position: absolute;
       left: 0;
@@ -103,7 +103,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      max-width: 720px;
+      max-width: 780px;
       width: 100%;
       margin: 0 auto;
       padding-bottom: 14px;
@@ -138,7 +138,7 @@
     .hero-center {
       position: relative;
       z-index: 2;
-      max-width: 640px;
+      max-width: 680px;
       width: 100%;
       margin: auto;
       padding: 40px 0 56px;
@@ -158,24 +158,20 @@
       font-family: var(--serif);
       font-weight: 400;
       font-size: clamp(38px, 9.5vw, 60px);
-      line-height: 1.04;
+      line-height: 1.05;
       letter-spacing: -0.02em;
       color: #fbf8f1;
       margin-bottom: 20px;
     }
 
-    .hero-title em {
-      font-style: italic;
-      color: #e4c39f;
-    }
+    .hero-title em { font-style: italic; color: #e4c39f; }
 
     .hero-desc {
       font-size: 16px;
       line-height: 1.58;
-      color: rgba(245, 241, 232, 0.78);
-      max-width: 440px;
+      color: rgba(245, 241, 232, 0.8);
+      max-width: 460px;
       margin-bottom: 34px;
-      font-weight: 400;
     }
 
     .hero-cta {
@@ -189,32 +185,18 @@
       padding: 16px 28px;
       font-size: 15px;
       font-weight: 600;
-      letter-spacing: 0.01em;
       cursor: pointer;
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.34);
       transition: transform 0.18s ease, background 0.18s ease;
     }
 
-    .hero-cta:hover {
-      background: #ffffff;
-    }
-
-    .hero-cta:active {
-      transform: scale(0.97);
-    }
-
-    .hero-cta svg {
-      transition: transform 0.2s ease;
-    }
-
-    .hero-cta:hover svg {
-      transform: translateX(3px);
-    }
+    .hero-cta:hover { background: #ffffff; }
+    .hero-cta:active { transform: scale(0.97); }
 
     .hero-bottom {
       position: relative;
       z-index: 2;
-      max-width: 720px;
+      max-width: 780px;
       width: 100%;
       margin: 0 auto;
       padding-top: 16px;
@@ -224,42 +206,28 @@
       flex-wrap: wrap;
       gap: 10px 18px;
       font-size: 12px;
-      color: rgba(245, 241, 232, 0.6);
-    }
-
-    .hero-bottom span {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .hero-bottom i {
-      width: 3px;
-      height: 3px;
-      border-radius: 50%;
-      background: rgba(245, 241, 232, 0.35);
-      display: inline-block;
+      color: rgba(245, 241, 232, 0.62);
     }
 
     /* ================= CATALOG SECTION ================= */
     .catalog-section {
       background: var(--linen);
       min-height: 100vh;
-      padding-bottom: 56px;
+      padding-bottom: 64px;
     }
 
     .catalog-bar {
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(245, 241, 232, 0.92);
+      background: rgba(245, 241, 232, 0.94);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line);
     }
 
     .catalog-bar-inner {
-      max-width: 720px;
+      max-width: 780px;
       margin: 0 auto;
       padding: 14px 20px 0;
     }
@@ -268,7 +236,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .back-link {
@@ -283,24 +251,24 @@
       gap: 6px;
       padding: 4px 0;
     }
-
     .back-link:hover { color: var(--ink); }
 
     .bar-title {
       font-family: var(--serif);
       font-size: 19px;
       color: var(--ink);
-      letter-spacing: -0.01em;
     }
 
     .bar-count {
       font-size: 12px;
       color: var(--ink-muted);
+      min-width: 56px;
+      text-align: right;
     }
 
     .tabs {
       display: flex;
-      gap: 22px;
+      gap: 24px;
       overflow-x: auto;
       scrollbar-width: none;
     }
@@ -311,7 +279,7 @@
       background: none;
       border: none;
       padding: 8px 0 12px;
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 500;
       color: var(--ink-muted);
       white-space: nowrap;
@@ -331,35 +299,42 @@
       right: 0;
       bottom: 0;
       height: 2px;
-      background: var(--pine-800);
+      background: var(--pine-900);
     }
 
-    .catalog-intro {
-      max-width: 720px;
+    .container {
+      max-width: 780px;
       margin: 0 auto;
-      padding: 26px 20px 8px;
+      padding: 0 20px;
     }
 
-    .catalog-intro h2 {
+    .section-head {
+      padding: 24px 0 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .section-head h2 {
       font-family: var(--serif);
       font-weight: 400;
       font-size: 28px;
       line-height: 1.15;
       color: var(--ink);
-      margin-bottom: 6px;
     }
 
-    .catalog-intro p {
-      font-size: 14px;
+    .section-head p {
+      font-size: 13px;
       color: var(--ink-muted);
+      margin-top: 4px;
     }
 
+    /* ================= BRIEF CARDS ================= */
     .grid {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 16px 20px 0;
       display: grid;
-      gap: 20px;
+      gap: 16px;
     }
 
     .card {
@@ -367,11 +342,13 @@
       border: 1px solid var(--line);
       border-radius: 18px;
       overflow: hidden;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
     }
 
     .card:hover {
-      box-shadow: 0 14px 32px rgba(20, 32, 24, 0.06);
+      border-color: rgba(24, 33, 27, 0.22);
+      box-shadow: 0 12px 28px rgba(20, 32, 24, 0.06);
     }
 
     .card-visual {
@@ -381,16 +358,11 @@
       background: var(--pine-900);
     }
 
-    .card-visual img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
+    .card-visual img,
     .card-visual svg {
       width: 100%;
       height: 100%;
+      object-fit: cover;
       display: block;
     }
 
@@ -412,7 +384,7 @@
       text-transform: uppercase;
       padding: 5px 10px;
       border-radius: 999px;
-      background: rgba(14, 24, 18, 0.56);
+      background: rgba(14, 24, 18, 0.62);
       color: var(--linen);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
@@ -422,75 +394,48 @@
       font-size: 12px;
       padding: 5px 10px;
       border-radius: 999px;
-      background: rgba(251, 249, 244, 0.9);
+      background: rgba(251, 249, 244, 0.92);
       color: var(--ink);
       font-weight: 500;
     }
 
     .card-body {
-      padding: 18px 18px 20px;
-    }
-
-    .card-cat {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      color: var(--cedar);
-      font-weight: 600;
-      margin-bottom: 6px;
+      padding: 16px 18px 18px;
     }
 
     .card-title {
       font-family: var(--serif);
-      font-size: 23px;
+      font-size: 22px;
       font-weight: 400;
-      line-height: 1.18;
+      line-height: 1.2;
       color: var(--ink);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .card-subtitle {
-      font-size: 14px;
-      line-height: 1.5;
+      font-size: 13.5px;
+      line-height: 1.48;
       color: var(--ink-muted);
+      margin-bottom: 12px;
+    }
+
+    .card-more-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12.5px;
+      color: var(--cedar);
+      font-weight: 600;
       margin-bottom: 14px;
-    }
-
-    .features {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 18px;
-    }
-
-    .feature {
-      font-size: 12px;
-      color: var(--ink-muted);
-      background: var(--linen);
-      border: 1px solid var(--line);
-      padding: 4px 10px;
-      border-radius: 999px;
     }
 
     .card-footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       padding-top: 14px;
       border-top: 1px solid var(--line);
-    }
-
-    .price-block {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .price-label {
-      font-size: 11px;
-      color: var(--ink-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
     }
 
     .price {
@@ -506,26 +451,228 @@
       color: var(--ink-muted);
     }
 
-    .btn-book {
+    .btn-buy {
       background: var(--pine-900);
       color: var(--linen);
       border: none;
       border-radius: 999px;
-      padding: 12px 22px;
+      padding: 11px 22px;
       font-size: 14px;
       font-weight: 600;
       cursor: pointer;
       transition: background 0.15s ease, transform 0.15s ease;
     }
+    .btn-buy:hover { background: var(--pine-700); }
+    .btn-buy:active { transform: scale(0.97); }
 
-    .btn-book:hover { background: var(--pine-700); }
-    .btn-book:active { transform: scale(0.97); }
+    /* ================= 3-MONTH AVAILABILITY CALENDAR ================= */
+    .cal-section {
+      margin-top: 34px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+    }
 
-    /* ================= BOOKING SHEET ================= */
+    .cal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .cal-header h3 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 24px;
+      color: var(--ink);
+    }
+
+    .cal-header p {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    .cal-legend {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 4px;
+      display: inline-block;
+    }
+    .legend-dot.free { background: var(--free-bg); border: 1px solid var(--free-border); }
+    .legend-dot.busy { background: var(--busy-bg); border: 1px solid var(--busy-border); }
+
+    .cal-scope {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 12px;
+      margin-bottom: 6px;
+      scrollbar-width: none;
+    }
+    .cal-scope::-webkit-scrollbar { display: none; }
+
+    .scope-btn {
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink-muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .scope-btn.active {
+      background: var(--pine-900);
+      border-color: var(--pine-900);
+      color: var(--linen);
+    }
+
+    .months-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .month-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .month-title {
+      font-family: var(--serif);
+      font-size: 18px;
+      color: var(--ink);
+      margin-bottom: 12px;
+      text-transform: capitalize;
+    }
+
+    .weekdays,
+    .days-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+    }
+
+    .weekdays span {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      padding-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .day-cell {
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 600;
+      background: transparent;
+      color: var(--ink);
+      user-select: none;
+    }
+
+    .day-cell.empty { visibility: hidden; }
+
+    .day-cell.past {
+      color: rgba(24, 33, 27, 0.25);
+      font-weight: 400;
+    }
+
+    .day-cell.free {
+      background: var(--free-bg);
+      border-color: var(--free-border);
+      color: var(--free-text);
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .day-cell.free:hover {
+      box-shadow: 0 0 0 2px var(--pine-700);
+    }
+
+    .day-cell.free:active { transform: scale(0.94); }
+
+    .day-cell.free.selected {
+      background: var(--pine-900);
+      border-color: var(--pine-900);
+      color: var(--linen);
+    }
+
+    .day-cell.busy {
+      background: var(--busy-bg);
+      border-color: var(--busy-border);
+      color: var(--busy-text);
+      cursor: not-allowed;
+    }
+
+    .day-picker-panel {
+      margin-top: 14px;
+      background: var(--paper);
+      border: 1px solid var(--pine-700);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .day-picker-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+
+    .day-picker-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .day-picker-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .day-picker-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      background: var(--linen);
+      border-radius: 12px;
+    }
+
+    .day-picker-row strong { font-size: 14px; display: block; }
+    .day-picker-row small { font-size: 12px; color: var(--ink-muted); }
+
+    /* ================= DETAIL MODAL ================= */
     .overlay {
       position: fixed;
       inset: 0;
-      background: rgba(14, 24, 18, 0.56);
+      background: rgba(14, 24, 18, 0.58);
       backdrop-filter: blur(4px);
       -webkit-backdrop-filter: blur(4px);
       display: none;
@@ -535,13 +682,146 @@
     }
     .overlay.open { display: flex; }
 
-    .sheet {
+    .detail-sheet {
+      background: var(--paper);
+      width: 100%;
+      max-width: 660px;
+      max-height: 92dvh;
+      border-radius: 24px 24px 0 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: sheetUp 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes sheetUp {
+      from { transform: translateY(32px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .detail-scroll {
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      flex: 1;
+    }
+
+    .detail-hero {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: var(--pine-900);
+    }
+
+    .detail-hero img,
+    .detail-hero svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .detail-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(14, 24, 18, 0.72);
+      color: var(--linen);
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .detail-content {
+      padding: 20px 20px 28px;
+    }
+
+    .detail-cat {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--cedar);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .detail-title {
+      font-family: var(--serif);
+      font-size: 28px;
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .detail-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .detail-desc {
+      font-size: 14.5px;
+      line-height: 1.62;
+      color: var(--ink);
+      white-space: pre-line;
+      margin-bottom: 18px;
+    }
+
+    .features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 22px;
+    }
+
+    .feature {
+      font-size: 12.5px;
+      color: var(--ink);
+      background: var(--linen);
+      border: 1px solid var(--line);
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .detail-cal-title {
+      font-family: var(--serif);
+      font-size: 20px;
+      margin-bottom: 4px;
+    }
+
+    .detail-cal-sub {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      margin-bottom: 12px;
+    }
+
+    .detail-footer {
+      border-top: 1px solid var(--line);
+      background: var(--paper);
+      padding: 14px 20px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* ================= BUY SHEET ================= */
+    .buy-sheet {
       background: var(--paper);
       width: 100%;
       max-width: 520px;
+      max-height: 92dvh;
+      overflow-y: auto;
       border-radius: 24px 24px 0 0;
-      padding: 12px 20px 30px;
-      box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.22);
+      padding: 12px 20px 28px;
       animation: sheetUp 0.22s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
@@ -550,12 +830,7 @@
       height: 4px;
       border-radius: 99px;
       background: rgba(24, 33, 27, 0.16);
-      margin: 0 auto 16px;
-    }
-
-    @keyframes sheetUp {
-      from { transform: translateY(36px); opacity: 0; }
-      to { transform: translateY(0); opacity: 1; }
+      margin: 0 auto 14px;
     }
 
     .sheet-head {
@@ -563,16 +838,7 @@
       justify-content: space-between;
       align-items: flex-start;
       gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .sheet-eyebrow {
-      font-size: 11px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--cedar);
-      font-weight: 600;
-      margin-bottom: 4px;
+      margin-bottom: 16px;
     }
 
     .sheet-title {
@@ -595,23 +861,21 @@
       flex-shrink: 0;
     }
 
-    .field {
-      margin-bottom: 14px;
-    }
+    .field { margin-bottom: 12px; }
 
     .field label {
       display: block;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
       color: var(--ink-muted);
-      margin-bottom: 7px;
+      margin-bottom: 6px;
     }
 
-    .field input[type="date"] {
+    .field input {
       width: 100%;
-      padding: 13px 14px;
+      padding: 12px 14px;
       border-radius: 12px;
       border: 1px solid var(--line);
       background: var(--linen);
@@ -627,12 +891,12 @@
       background: var(--linen);
       border: 1px solid var(--line);
       border-radius: 12px;
-      padding: 6px;
+      padding: 5px;
     }
 
     .stepper button {
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       border-radius: 9px;
       border: 1px solid var(--line);
       background: var(--paper);
@@ -641,69 +905,105 @@
       cursor: pointer;
     }
 
-    .stepper button:active { background: var(--linen-deep); }
+    .stepper-val { font-size: 15px; font-weight: 600; }
 
-    .stepper-val {
-      font-size: 16px;
-      font-weight: 600;
-      color: var(--ink);
+    .alert-err {
+      display: none;
+      background: var(--busy-bg);
+      border: 1px solid var(--busy-border);
+      color: var(--busy-text);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      margin-bottom: 12px;
     }
+    .alert-err.show { display: block; }
 
     .summary {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      padding: 16px 0 18px;
+      padding: 14px 0 16px;
       margin-top: 6px;
       border-top: 1px solid var(--line);
     }
 
-    .summary-label {
-      font-size: 14px;
-      color: var(--ink-muted);
-    }
+    .summary-label { font-size: 14px; color: var(--ink-muted); }
+    .summary-price { font-size: 22px; font-weight: 700; }
 
-    .summary-price {
-      font-size: 22px;
-      font-weight: 700;
-      color: var(--ink);
-    }
-
-    .btn-pay {
+    .btn-full {
       width: 100%;
-      background: var(--pine-900);
-      color: var(--linen);
-      border: none;
-      border-radius: 999px;
-      padding: 15px 20px;
+      padding: 14px 20px;
       font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.15s ease;
     }
 
-    .btn-pay:hover { background: var(--pine-700); }
+    .success-box {
+      display: none;
+      padding: 8px 0 4px;
+    }
+    .success-box.show { display: block; }
+
+    .success-badge {
+      display: inline-block;
+      background: var(--free-bg);
+      color: var(--free-text);
+      border: 1px solid var(--free-border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .success-box h3 {
+      font-family: var(--serif);
+      font-size: 26px;
+      font-weight: 400;
+      margin-bottom: 8px;
+    }
+
+    .success-box p {
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--ink-muted);
+      margin-bottom: 14px;
+    }
+
+    .success-meta {
+      background: var(--linen);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
 
     .empty-state {
       text-align: center;
-      padding: 40px 20px;
+      padding: 36px 16px;
       color: var(--ink-muted);
-      font-size: 15px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 16px;
     }
 
-    @media (min-width: 640px) {
+    @media (min-width: 680px) {
       .hero { padding: 28px 32px 34px; }
       .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .months-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .detail-months-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .overlay { align-items: center; padding: 20px; }
+      .detail-sheet, .buy-sheet { border-radius: 22px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- ГЛАВНЫЙ ЭКРАН ПРИВЕТСТВИЯ -->
+  <!-- 1. ГЛАВНЫЙ ЭКРАН ПРИВЕТСТВИЯ -->
   <section class="hero" id="welcome">
     <div class="hero-glow"></div>
 
-    <!-- Атмосферный силуэт хвойного берега и тихой заводи -->
     <svg class="hero-scenery" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
       <defs>
         <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1">
@@ -716,20 +1016,14 @@
           <stop offset="100%" stop-color="#0a120d" />
         </linearGradient>
       </defs>
-      <!-- Дальний гряда леса -->
       <path d="M0,330 Q160,270 330,305 T690,285 T1040,300 L1200,275 L1200,500 L0,500 Z" fill="#18291f" opacity="0.7" />
-      <!-- Средний силуэт елей -->
       <path d="M0,375 L35,315 L55,345 L88,285 L120,350 L155,295 L190,360 L240,315 L280,365 L345,335 L410,372 L520,355 L610,372 L700,340 L760,368 L830,305 L875,355 L920,275 L965,350 L1020,290 L1075,355 L1130,270 L1180,345 L1200,330 L1200,500 L0,500 Z" fill="#122017" />
-      <!-- Маленький силуэт A-frame на берегу с тёплым окном -->
       <polygon points="895,368 935,312 975,368" fill="#0d1711" />
       <polygon points="926,368 935,336 944,368" fill="#d99a5b" opacity="0.88" />
-      <!-- Поверхность тихой заводи -->
       <rect x="0" y="370" width="1200" height="130" fill="url(#water)" />
-      <!-- Отражение тёплого окна в воде -->
       <ellipse cx="935" cy="402" rx="16" ry="3.5" fill="#d99a5b" opacity="0.32" />
       <ellipse cx="935" cy="416" rx="11" ry="2.2" fill="#d99a5b" opacity="0.2" />
       <ellipse cx="935" cy="430" rx="6" ry="1.5" fill="#d99a5b" opacity="0.14" />
-      <!-- Лёгкая рябь воды -->
       <line x1="120" y1="406" x2="290" y2="406" stroke="#f5f1e8" stroke-opacity="0.08" stroke-width="1" />
       <line x1="460" y1="428" x2="670" y2="428" stroke="#f5f1e8" stroke-opacity="0.06" stroke-width="1" />
       <line x1="780" y1="452" x2="1010" y2="452" stroke="#f5f1e8" stroke-opacity="0.07" stroke-width="1" />
@@ -739,15 +1033,15 @@
     <header class="hero-top">
       <div class="brand">
         <span class="brand-mark"></span>
-        <span>Лесная заводь</span>
+        <span id="heroBrand">Лесная заводь</span>
       </div>
-      <div class="hero-loc">База отдыха у воды</div>
+      <div class="hero-loc" id="heroSub">База отдыха у воды</div>
     </header>
 
     <div class="hero-center">
-      <span class="eyebrow">Сосновый бор · Тихая заводь</span>
-      <h1 class="hero-title">Место, где время <em>замедляется</em></h1>
-      <p class="hero-desc">
+      <span class="eyebrow" id="heroEyebrow">Сосновый бор · Тихая заводь</span>
+      <h1 class="hero-title" id="heroTitle">Место, где время <em>замедляется</em></h1>
+      <p class="hero-desc" id="heroDesc">
         Уединённые домики среди сосен, тёплые беседки у самого берега и русская баня на дровах — выберите идеальное место для отдыха.
       </p>
       <button class="hero-cta" id="openListBtn">
@@ -760,12 +1054,12 @@
     </div>
 
     <footer class="hero-bottom">
-      <span>Домики, беседки и баня</span>
-      <span>Круглый год <i></i> Прямое бронирование</span>
+      <span id="heroCatList">Домики · Беседки · Бани</span>
+      <span>Круглый год · Прямое бронирование</span>
     </footer>
   </section>
 
-  <!-- КАТАЛОГ ОБЪЕКТОВ -->
+  <!-- 2. КАТЕГОРИИ, КРАТКИЙ СПИСОК И КАЛЕНДАРЬ НА 3 МЕСЯЦА -->
   <section class="catalog-section" id="catalogSection">
     <div class="catalog-bar">
       <div class="catalog-bar-inner">
@@ -776,69 +1070,171 @@
             </svg>
             Главная
           </button>
-          <div class="bar-title">Лесная заводь</div>
+          <div class="bar-title" id="barTitle">Лесная заводь</div>
           <div class="bar-count" id="itemsCount"></div>
         </div>
-        <div class="tabs" id="filters"></div>
+        <div class="tabs" id="categoryTabs"></div>
       </div>
     </div>
 
-    <div class="catalog-intro">
-      <h2>Доступные места</h2>
-      <p>Выберите домик, беседку или баню, чтобы указать дату и рассчитать стоимость.</p>
-    </div>
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 id="categoryHeading">Домики</h2>
+          <p>Нажмите на карточку, чтобы открыть подробное описание, или сразу нажмите «Купить».</p>
+        </div>
+      </div>
 
-    <main class="grid" id="catalog"></main>
+      <main class="grid" id="catalog"></main>
+
+      <!-- КАЛЕНДАРЬ НА 3 МЕСЯЦА ВПЕРЁД -->
+      <section class="cal-section" id="calendarSection">
+        <div class="cal-header">
+          <div>
+            <h3>Календарь на 3 месяца</h3>
+            <p>Нажмите на свободную дату, чтобы выбрать день заезда</p>
+          </div>
+          <div class="cal-legend">
+            <span class="legend-item"><i class="legend-dot free"></i>Свободно</span>
+            <span class="legend-item"><i class="legend-dot busy"></i>Занято</span>
+          </div>
+        </div>
+
+        <div class="cal-scope" id="calendarScope"></div>
+        <div class="months-grid" id="categoryCalendar"></div>
+        <div id="selectedDayPanel"></div>
+      </section>
+    </div>
   </section>
 
-  <!-- МОДАЛКА БРОНИРОВАНИЯ -->
-  <div class="overlay" id="overlay">
-    <div class="sheet">
+  <!-- 3. ПОДРОБНАЯ КАРТОЧКА ОБЪЕКТА -->
+  <div class="overlay" id="detailOverlay">
+    <div class="detail-sheet">
+      <div class="detail-scroll">
+        <div class="detail-hero" id="detailVisual">
+          <button class="detail-close" id="closeDetail" aria-label="Закрыть">×</button>
+        </div>
+        <div class="detail-content">
+          <div class="detail-cat" id="detailCat"></div>
+          <h2 class="detail-title" id="detailTitle"></h2>
+          <div class="detail-meta" id="detailMeta"></div>
+          <p class="detail-desc" id="detailDesc"></p>
+          <div class="features" id="detailFeatures"></div>
+
+          <h3 class="detail-cal-title">Свободные даты (3 месяца)</h3>
+          <p class="detail-cal-sub">Зелёным отмечены свободные дни, красным — занятые. Нажмите на зелёную дату для брони.</p>
+          <div class="months-grid detail-months-grid" id="detailCalendar"></div>
+        </div>
+      </div>
+      <div class="detail-footer">
+        <div class="price" id="detailPrice"></div>
+        <button class="btn-buy" id="detailBuyBtn">Купить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. ШТОРКА ОФОРМЛЕНИЯ ПОКУПКИ -->
+  <div class="overlay" id="buyOverlay">
+    <div class="buy-sheet">
       <div class="sheet-handle"></div>
       <div class="sheet-head">
         <div>
-          <div class="sheet-eyebrow" id="sheetCat">Бронирование</div>
-          <div class="sheet-title" id="sheetTitle">Объект</div>
+          <div class="detail-cat" id="buyCat">Оформление</div>
+          <div class="sheet-title" id="buyTitle">Объект</div>
         </div>
-        <button class="close-btn" id="closeSheet" aria-label="Закрыть">×</button>
+        <button class="close-btn" id="closeBuy" aria-label="Закрыть">×</button>
       </div>
 
-      <div class="field">
-        <label for="dateInput">Дата заезда</label>
-        <input type="date" id="dateInput" />
-      </div>
+      <form id="buyForm">
+        <div class="alert-err" id="buyError"></div>
 
-      <div class="field">
-        <label id="qtyLabel">Количество</label>
-        <div class="stepper">
-          <button type="button" id="qtyMinus" aria-label="Меньше">−</button>
-          <span class="stepper-val" id="qtyDisplay">1</span>
-          <button type="button" id="qtyPlus" aria-label="Больше">+</button>
+        <div class="field">
+          <label for="dateInput">Дата заезда</label>
+          <input type="date" id="dateInput" required />
         </div>
-      </div>
 
-      <div class="summary">
-        <span class="summary-label">Итого к оплате</span>
-        <span class="summary-price" id="totalPrice">0 ₽</span>
-      </div>
+        <div class="field">
+          <label id="qtyLabel">Длительность</label>
+          <div class="stepper">
+            <button type="button" id="qtyMinus" aria-label="Меньше">−</button>
+            <span class="stepper-val" id="qtyDisplay">1</span>
+            <button type="button" id="qtyPlus" aria-label="Больше">+</button>
+          </div>
+        </div>
 
-      <button class="btn-pay" id="payBtn">Перейти к оплате в боте</button>
+        <div class="field">
+          <label for="guestNameInput">Ваше имя</label>
+          <input type="text" id="guestNameInput" placeholder="Например, Алексей" required />
+        </div>
+
+        <div class="field">
+          <label for="phoneInput">Телефон для связи</label>
+          <input type="tel" id="phoneInput" placeholder="+7 (999) 123-45-67" required />
+        </div>
+
+        <div class="summary">
+          <span class="summary-label">Итого</span>
+          <span class="summary-price" id="totalPrice">0 ₽</span>
+        </div>
+
+        <button type="submit" class="btn-buy btn-full" id="submitBuyBtn">Купить</button>
+      </form>
+
+      <div class="success-box" id="buySuccess">
+        <span class="success-badge">Заявка принята</span>
+        <h3 id="successTitle">Бронь оформлена</h3>
+        <div class="success-meta" id="successMeta"></div>
+        <p id="successPayInfo"></p>
+        <button type="button" class="btn-buy btn-full" id="openBotBtn">Перейти в бот MAX</button>
+      </div>
     </div>
   </div>
 
   <script>
-    let allItems = [];
-    let botUsername = "your_bot_username";
-    let activeCategory = "Все";
-    let selectedItem = null;
-    let currentQty = 1;
+    const state = {
+      categories: [],
+      items: [],
+      busy: {},
+      settings: {},
+      botUsername: "your_bot_username",
+      todayStr: "",
+      activeCategory: "",
+      calendarPlaceId: "all",
+      pickedDate: "",
+      detailItem: null,
+      buyItem: null,
+      buyQty: 1,
+      lastBotUrl: "",
+    };
+
+    const MONTH_NAMES = [
+      "январь", "февраль", "март", "апрель", "май", "июнь",
+      "июль", "август", "сентябрь", "октябрь", "ноябрь", "декабрь"
+    ];
+    const WEEKDAYS = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"];
 
     const fmtPrice = (n) => new Intl.NumberFormat("ru-RU").format(n) + " ₽";
 
-    // Индивидуальные архитектурные иллюстрации (работают без внешних CDN, пока не загружены фото в админке)
+    function pad2(n) { return String(n).padStart(2, "0"); }
+    function toIso(y, m, d) { return `${y}-${pad2(m + 1)}-${pad2(d)}`; }
+
+    function formatRuDate(iso) {
+      if (!iso) return "";
+      const [y, m, d] = iso.split("-").map(Number);
+      return `${d} ${MONTH_NAMES[m - 1]} ${y}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
     function artworkFor(item) {
       if (item.image_url) {
-        return `<img src="${item.image_url}" alt="${item.title}" loading="lazy" />`;
+        return `<img src="${escapeHtml(item.image_url)}" alt="${escapeHtml(item.title)}" loading="lazy" />`;
       }
       const id = item.id || "";
       if (id === "lakehouse") {
@@ -853,11 +1249,9 @@
             <rect x="310" y="172" width="58" height="44" fill="#df9f62" opacity="0.72" />
             <rect x="0" y="232" width="640" height="128" fill="#0e1b1f" />
             <rect x="380" y="246" width="120" height="8" fill="#32464b" />
-            <rect x="244" y="255" width="50" height="6" rx="3" fill="#df9f62" opacity="0.22" />
-            <rect x="314" y="270" width="46" height="4" rx="2" fill="#df9f62" opacity="0.14" />
           </svg>`;
       }
-      if (id === "gazebo") {
+      if (id === "gazebo" || (item.category || "").toLowerCase().includes("бесед")) {
         return `
           <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice">
             <rect width="640" height="360" fill="#231e19" />
@@ -870,10 +1264,9 @@
             <circle cx="265" cy="166" r="4" fill="#f0b878" />
             <circle cx="320" cy="172" r="4.5" fill="#f0b878" />
             <circle cx="375" cy="166" r="4" fill="#f0b878" />
-            <path d="M218,158 Q320,180 422,158" fill="none" stroke="#f0b878" stroke-opacity="0.45" stroke-width="1.5" />
           </svg>`;
       }
-      if (id === "banya") {
+      if (id === "banya" || (item.category || "").toLowerCase().includes("бан")) {
         return `
           <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice">
             <rect width="640" height="360" fill="#1d221c" />
@@ -882,14 +1275,11 @@
             <rect x="145" y="148" width="185" height="105" fill="#10140f" />
             <polygon points="130,150 237,108 345,150" fill="#262d24" />
             <rect x="255" y="182" width="44" height="38" fill="#e0a263" opacity="0.82" />
-            <!-- Сибирский чан и пар -->
             <path d="M392,216 L468,216 L456,256 L404,256 Z" fill="#2d231b" />
             <path d="M412,202 Q404,182 416,164 T412,130" fill="none" stroke="#f5f1e8" stroke-opacity="0.32" stroke-width="2.5" stroke-linecap="round" />
             <path d="M434,204 Q444,184 432,162 T438,126" fill="none" stroke="#f5f1e8" stroke-opacity="0.24" stroke-width="2.5" stroke-linecap="round" />
-            <path d="M452,202 Q446,184 456,168" fill="none" stroke="#f5f1e8" stroke-opacity="0.2" stroke-width="2" stroke-linecap="round" />
           </svg>`;
       }
-      // По умолчанию — A-Frame в сосновом бору
       return `
         <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice">
           <rect width="640" height="360" fill="#18271e" />
@@ -903,157 +1293,485 @@
         </svg>`;
     }
 
-    function initDate() {
-      const tomorrow = new Date();
-      tomorrow.setDate(tomorrow.getDate() + 1);
-      const iso = tomorrow.toISOString().split("T")[0];
-      const input = document.getElementById("dateInput");
-      input.min = iso;
-      input.value = iso;
+    function getCategoryItems() {
+      return state.items.filter((i) => i.category === state.activeCategory);
     }
 
-    function renderFilters() {
-      const cats = ["Все", ...new Set(allItems.map((i) => i.category))];
-      const el = document.getElementById("filters");
-      el.innerHTML = cats
+    function isPlaceBusy(placeId, isoDate) {
+      return Boolean(state.busy[placeId] && state.busy[placeId][isoDate]);
+    }
+
+    function isDayBusyForScope(items, scopePlaceId, isoDate) {
+      if (!items.length) return true;
+      if (scopePlaceId !== "all") {
+        return isPlaceBusy(scopePlaceId, isoDate);
+      }
+      // В режиме «Все» день красный, только если заняты ВСЕ объекты категории
+      return items.every((item) => isPlaceBusy(item.id, isoDate));
+    }
+
+    function findFirstFreeDate(placeId) {
+      const base = new Date(state.todayStr + "T00:00:00");
+      for (let i = 0; i < 95; i++) {
+        const d = new Date(base);
+        d.setDate(base.getDate() + i);
+        const iso = toIso(d.getFullYear(), d.getMonth(), d.getDate());
+        if (!isPlaceBusy(placeId, iso)) return iso;
+      }
+      return state.todayStr;
+    }
+
+    function checkRangeConflict(place, startIso, qty) {
+      if (!place || !startIso) return false;
+      const span = place.unit === "час" ? 1 : Math.max(1, qty);
+      const base = new Date(startIso + "T00:00:00");
+      for (let i = 0; i < span; i++) {
+        const d = new Date(base);
+        d.setDate(base.getDate() + i);
+        const iso = toIso(d.getFullYear(), d.getMonth(), d.getDate());
+        if (isPlaceBusy(place.id, iso)) return true;
+      }
+      return false;
+    }
+
+    function buildThreeMonthsHtml({ items, scopePlaceId, selectedIso, onSelectAttr }) {
+      const ref = new Date(state.todayStr + "T00:00:00");
+      const startYear = ref.getFullYear();
+      const startMonth = ref.getMonth();
+      let html = "";
+
+      for (let offset = 0; offset < 3; offset++) {
+        const dt = new Date(startYear, startMonth + offset, 1);
+        const y = dt.getFullYear();
+        const m = dt.getMonth();
+        const daysInMonth = new Date(y, m + 1, 0).getDate();
+        // Пн = 0 ... Вс = 6
+        const firstDow = (dt.getDay() + 6) % 7;
+
+        let cells = "";
+        for (let e = 0; e < firstDow; e++) {
+          cells += `<span class="day-cell empty"></span>`;
+        }
+
+        for (let d = 1; d <= daysInMonth; d++) {
+          const iso = toIso(y, m, d);
+          if (iso < state.todayStr) {
+            cells += `<span class="day-cell past">${d}</span>`;
+          } else {
+            const busy = isDayBusyForScope(items, scopePlaceId, iso);
+            if (busy) {
+              cells += `<span class="day-cell busy" title="Занято">${d}</span>`;
+            } else {
+              const sel = selectedIso === iso ? "selected" : "";
+              cells += `<button type="button" class="day-cell free ${sel}" ${onSelectAttr}="${iso}" title="Свободно">${d}</button>`;
+            }
+          }
+        }
+
+        html += `
+          <div class="month-card">
+            <div class="month-title">${MONTH_NAMES[m]} ${y}</div>
+            <div class="weekdays">${WEEKDAYS.map((w) => `<span>${w}</span>`).join("")}</div>
+            <div class="days-grid">${cells}</div>
+          </div>`;
+      }
+
+      return html;
+    }
+
+    function applySettings() {
+      const s = state.settings;
+      if (s.site_title) {
+        document.title = `${s.site_title} — ${s.site_subtitle || "База отдыха"}`;
+        document.getElementById("heroBrand").textContent = s.site_title;
+        document.getElementById("barTitle").textContent = s.site_title;
+      }
+      if (s.site_subtitle) document.getElementById("heroSub").textContent = s.site_subtitle;
+      if (s.hero_eyebrow) document.getElementById("heroEyebrow").textContent = s.hero_eyebrow;
+      if (s.hero_description) document.getElementById("heroDesc").textContent = s.hero_description;
+      if (state.categories.length) {
+        document.getElementById("heroCatList").textContent = state.categories.map((c) => c.name).join(" · ");
+      }
+    }
+
+    function renderCategoryTabs() {
+      const el = document.getElementById("categoryTabs");
+      el.innerHTML = state.categories
         .map(
           (c) =>
-            `<button class="tab ${c === activeCategory ? "active" : ""}" data-cat="${c}">${c}</button>`
+            `<button class="tab ${c.name === state.activeCategory ? "active" : ""}" data-cat="${escapeHtml(c.name)}">${escapeHtml(c.name)}</button>`
         )
         .join("");
 
       el.querySelectorAll(".tab").forEach((btn) => {
         btn.onclick = () => {
-          activeCategory = btn.dataset.cat;
-          renderFilters();
-          renderCatalog();
+          state.activeCategory = btn.dataset.cat;
+          state.calendarPlaceId = "all";
+          state.pickedDate = "";
+          renderAllCategoryViews();
         };
       });
     }
 
-    function renderCatalog() {
-      const list =
-        activeCategory === "Все"
-          ? allItems
-          : allItems.filter((i) => i.category === activeCategory);
-
+    function renderCatalogCards() {
+      const list = getCategoryItems();
+      document.getElementById("categoryHeading").textContent = state.activeCategory || "Каталог";
       document.getElementById("itemsCount").textContent = `${list.length} поз.`;
-      const el = document.getElementById("catalog");
 
+      const el = document.getElementById("catalog");
       if (!list.length) {
-        el.innerHTML = `<div class="empty-state">В этой категории пока нет доступных мест.</div>`;
+        el.innerHTML = `<div class="empty-state">В категории «${escapeHtml(state.activeCategory)}» пока нет объектов. Добавьте их в админке.</div>`;
         return;
       }
 
       el.innerHTML = list
         .map(
           (item) => `
-          <article class="card">
+          <article class="card" data-open-id="${escapeHtml(item.id)}">
             <div class="card-visual">
               ${artworkFor(item)}
               <div class="card-meta-top">
-                ${item.badge ? `<span class="tag-pill">${item.badge}</span>` : "<span></span>"}
-                <span class="tag-guests">${item.guests}</span>
+                ${item.badge ? `<span class="tag-pill">${escapeHtml(item.badge)}</span>` : "<span></span>"}
+                <span class="tag-guests">${escapeHtml(item.guests)}</span>
               </div>
             </div>
             <div class="card-body">
-              <div class="card-cat">${item.category}</div>
-              <h3 class="card-title">${item.title}</h3>
-              <p class="card-subtitle">${item.subtitle}</p>
-              <div class="features">
-                ${(item.features || []).map((f) => `<span class="feature">${f}</span>`).join("")}
-              </div>
+              <h3 class="card-title">${escapeHtml(item.title)}</h3>
+              <p class="card-subtitle">${escapeHtml(item.subtitle)}</p>
+              <div class="card-more-hint">Подробнее и свободные даты →</div>
               <div class="card-footer">
-                <div class="price-block">
-                  <span class="price-label">Стоимость</span>
-                  <div class="price">${fmtPrice(item.price)} <span>/ ${item.unit}</span></div>
-                </div>
-                <button class="btn-book" data-id="${item.id}">Забронировать</button>
+                <div class="price">${fmtPrice(item.price)} <span>/ ${escapeHtml(item.unit)}</span></div>
+                <button type="button" class="btn-buy" data-buy-id="${escapeHtml(item.id)}">Купить</button>
               </div>
             </div>
-          </article>
-        `
+          </article>`
         )
         .join("");
 
-      el.querySelectorAll("button[data-id]").forEach((btn) => {
-        btn.onclick = () => openSheet(btn.dataset.id);
+      el.querySelectorAll("article[data-open-id]").forEach((card) => {
+        card.onclick = () => openDetail(card.dataset.openId);
+      });
+
+      el.querySelectorAll("button[data-buy-id]").forEach((btn) => {
+        btn.onclick = (e) => {
+          e.stopPropagation();
+          openBuy(btn.dataset.buyId, state.pickedDate || "");
+        };
       });
     }
 
-    function updateSummary() {
-      if (!selectedItem) return;
-      document.getElementById("qtyDisplay").textContent = `${currentQty} ${selectedItem.unit}`;
-      document.getElementById("totalPrice").textContent = fmtPrice(selectedItem.price * currentQty);
+    function renderCategoryCalendar() {
+      const list = getCategoryItems();
+      const scopeEl = document.getElementById("calendarScope");
+      const calEl = document.getElementById("categoryCalendar");
+      const panelEl = document.getElementById("selectedDayPanel");
+
+      if (!list.length) {
+        scopeEl.innerHTML = "";
+        calEl.innerHTML = "";
+        panelEl.innerHTML = "";
+        return;
+      }
+
+      if (list.length === 1) {
+        state.calendarPlaceId = list[0].id;
+        scopeEl.innerHTML = "";
+      } else {
+        scopeEl.innerHTML =
+          `<button class="scope-btn ${state.calendarPlaceId === "all" ? "active" : ""}" data-scope="all">Все (${escapeHtml(state.activeCategory)})</button>` +
+          list
+            .map(
+              (i) =>
+                `<button class="scope-btn ${state.calendarPlaceId === i.id ? "active" : ""}" data-scope="${escapeHtml(i.id)}">${escapeHtml(i.title)}</button>`
+            )
+            .join("");
+
+        scopeEl.querySelectorAll(".scope-btn").forEach((btn) => {
+          btn.onclick = () => {
+            state.calendarPlaceId = btn.dataset.scope;
+            state.pickedDate = "";
+            renderCategoryCalendar();
+          };
+        });
+      }
+
+      calEl.innerHTML = buildThreeMonthsHtml({
+        items: list,
+        scopePlaceId: state.calendarPlaceId,
+        selectedIso: state.pickedDate,
+        onSelectAttr: "data-cat-date",
+      });
+
+      calEl.querySelectorAll("button[data-cat-date]").forEach((btn) => {
+        btn.onclick = () => {
+          const iso = btn.dataset.catDate;
+          state.pickedDate = iso;
+          if (state.calendarPlaceId !== "all") {
+            openBuy(state.calendarPlaceId, iso);
+          } else {
+            renderCategoryCalendar();
+          }
+        };
+      });
+
+      if (state.pickedDate && state.calendarPlaceId === "all") {
+        const freeItems = list.filter((i) => !isPlaceBusy(i.id, state.pickedDate));
+        panelEl.innerHTML = `
+          <div class="day-picker-panel">
+            <div class="day-picker-head">
+              <span class="day-picker-title">Свободно на ${formatRuDate(state.pickedDate)}:</span>
+              <button type="button" class="close-btn" id="clearPickedDay" aria-label="Закрыть">×</button>
+            </div>
+            <div class="day-picker-list">
+              ${freeItems
+                .map(
+                  (i) => `
+                <div class="day-picker-row">
+                  <div>
+                    <strong>${escapeHtml(i.title)}</strong>
+                    <small>${fmtPrice(i.price)} / ${escapeHtml(i.unit)} · ${escapeHtml(i.guests)}</small>
+                  </div>
+                  <button type="button" class="btn-buy" data-day-buy="${escapeHtml(i.id)}">Купить</button>
+                </div>`
+                )
+                .join("")}
+            </div>
+          </div>`;
+
+        document.getElementById("clearPickedDay").onclick = () => {
+          state.pickedDate = "";
+          renderCategoryCalendar();
+        };
+        panelEl.querySelectorAll("button[data-day-buy]").forEach((b) => {
+          b.onclick = () => openBuy(b.dataset.dayBuy, state.pickedDate);
+        });
+      } else {
+        panelEl.innerHTML = "";
+      }
     }
 
-    function openSheet(id) {
-      selectedItem = allItems.find((i) => i.id === id);
-      if (!selectedItem) return;
-
-      currentQty = 1;
-      document.getElementById("sheetCat").textContent = selectedItem.category;
-      document.getElementById("sheetTitle").textContent = selectedItem.title;
-      document.getElementById("qtyLabel").textContent = `Длительность (${selectedItem.unit})`;
-      updateSummary();
-      document.getElementById("overlay").classList.add("open");
+    function renderAllCategoryViews() {
+      renderCategoryTabs();
+      renderCatalogCards();
+      renderCategoryCalendar();
     }
 
-    function closeSheet() {
-      document.getElementById("overlay").classList.remove("open");
+    /* ================= DETAIL VIEW ================= */
+    function openDetail(itemId) {
+      const item = state.items.find((i) => i.id === itemId);
+      if (!item) return;
+      state.detailItem = item;
+
+      const visual = document.getElementById("detailVisual");
+      visual.innerHTML = `${artworkFor(item)}<button class="detail-close" id="closeDetail" aria-label="Закрыть">×</button>`;
+      document.getElementById("closeDetail").onclick = closeDetail;
+
+      document.getElementById("detailCat").textContent = item.category;
+      document.getElementById("detailTitle").textContent = item.title;
+
+      const metaParts = [item.guests, item.check_in_info].filter(Boolean);
+      document.getElementById("detailMeta").innerHTML = metaParts.map((m) => `<span>${escapeHtml(m)}</span>`).join("");
+
+      document.getElementById("detailDesc").textContent = item.description || item.subtitle || "";
+      document.getElementById("detailFeatures").innerHTML = (item.features || [])
+        .map((f) => `<span class="feature">${escapeHtml(f)}</span>`)
+        .join("");
+
+      document.getElementById("detailPrice").innerHTML = `${fmtPrice(item.price)} <span>/ ${escapeHtml(item.unit)}</span>`;
+
+      const detailCal = document.getElementById("detailCalendar");
+      detailCal.innerHTML = buildThreeMonthsHtml({
+        items: [item],
+        scopePlaceId: item.id,
+        selectedIso: state.pickedDate,
+        onSelectAttr: "data-detail-date",
+      });
+      detailCal.querySelectorAll("button[data-detail-date]").forEach((btn) => {
+        btn.onclick = () => {
+          const iso = btn.dataset.detailDate;
+          closeDetail();
+          openBuy(item.id, iso);
+        };
+      });
+
+      document.getElementById("detailOverlay").classList.add("open");
+      document.body.classList.add("modal-open");
+    }
+
+    function closeDetail() {
+      document.getElementById("detailOverlay").classList.remove("open");
+      document.body.classList.remove("modal-open");
+    }
+
+    /* ================= BUY SHEET ================= */
+    function updateBuySummary() {
+      const item = state.buyItem;
+      if (!item) return;
+      document.getElementById("qtyDisplay").textContent = `${state.buyQty} ${item.unit}`;
+      document.getElementById("totalPrice").textContent = fmtPrice(item.price * state.buyQty);
+
+      const dateVal = document.getElementById("dateInput").value;
+      const err = document.getElementById("buyError");
+      const conflict = checkRangeConflict(item, dateVal, state.buyQty);
+      if (conflict) {
+        err.textContent = "В выбранный период попадают занятые (красные) даты. Выберите другой день или длительность.";
+        err.classList.add("show");
+      } else {
+        err.classList.remove("show");
+      }
+    }
+
+    function openBuy(itemId, presetDate) {
+      const item = state.items.find((i) => i.id === itemId);
+      if (!item) return;
+      state.buyItem = item;
+      state.buyQty = 1;
+
+      document.getElementById("buyCat").textContent = item.category;
+      document.getElementById("buyTitle").textContent = item.title;
+      document.getElementById("qtyLabel").textContent = `Длительность (${item.unit})`;
+
+      const dateInput = document.getElementById("dateInput");
+      dateInput.min = state.todayStr;
+      const validPreset = presetDate && presetDate >= state.todayStr && !isPlaceBusy(item.id, presetDate);
+      dateInput.value = validPreset ? presetDate : findFirstFreeDate(item.id);
+
+      document.getElementById("buyForm").style.display = "block";
+      document.getElementById("buySuccess").classList.remove("show");
+      document.getElementById("buyError").classList.remove("show");
+      updateBuySummary();
+
+      document.getElementById("buyOverlay").classList.add("open");
+      document.body.classList.add("modal-open");
+    }
+
+    function closeBuy() {
+      document.getElementById("buyOverlay").classList.remove("open");
+      document.body.classList.remove("modal-open");
     }
 
     document.getElementById("openListBtn").onclick = () => {
       document.getElementById("catalogSection").scrollIntoView({ behavior: "smooth" });
     };
-
     document.getElementById("backTopBtn").onclick = () => {
       document.getElementById("welcome").scrollIntoView({ behavior: "smooth" });
     };
 
-    document.getElementById("closeSheet").onclick = closeSheet;
-    document.getElementById("overlay").onclick = (e) => {
-      if (e.target.id === "overlay") closeSheet();
+    document.getElementById("detailOverlay").onclick = (e) => {
+      if (e.target.id === "detailOverlay") closeDetail();
+    };
+    document.getElementById("detailBuyBtn").onclick = () => {
+      if (!state.detailItem) return;
+      const id = state.detailItem.id;
+      closeDetail();
+      openBuy(id, state.pickedDate || "");
     };
 
+    document.getElementById("closeBuy").onclick = closeBuy;
+    document.getElementById("buyOverlay").onclick = (e) => {
+      if (e.target.id === "buyOverlay") closeBuy();
+    };
+
+    document.getElementById("dateInput").onchange = updateBuySummary;
     document.getElementById("qtyMinus").onclick = () => {
-      if (currentQty > 1) {
-        currentQty -= 1;
-        updateSummary();
-      }
+      if (state.buyQty > 1) { state.buyQty -= 1; updateBuySummary(); }
     };
-
     document.getElementById("qtyPlus").onclick = () => {
-      if (currentQty < 14) {
-        currentQty += 1;
-        updateSummary();
+      if (state.buyQty < 14) { state.buyQty += 1; updateBuySummary(); }
+    };
+
+    document.getElementById("buyForm").onsubmit = async (e) => {
+      e.preventDefault();
+      const item = state.buyItem;
+      if (!item) return;
+
+      const dateVal = document.getElementById("dateInput").value;
+      const guestName = document.getElementById("guestNameInput").value.trim();
+      const phone = document.getElementById("phoneInput").value.trim();
+      const err = document.getElementById("buyError");
+      const btn = document.getElementById("submitBuyBtn");
+
+      if (checkRangeConflict(item, dateVal, state.buyQty)) {
+        err.textContent = "Выбранные даты заняты. Выберите свободные (зелёные) даты в календаре.";
+        err.classList.add("show");
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Оформляем...";
+      err.classList.remove("show");
+
+      try {
+        const res = await fetch("/api/bookings", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            place_id: item.id,
+            check_in: dateVal,
+            qty: state.buyQty,
+            guest_name: guestName,
+            phone: phone,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data.detail || "Не удалось оформить заявку");
+        }
+
+        state.lastBotUrl = data.bot_url || "";
+        document.getElementById("buyForm").style.display = "none";
+        document.getElementById("successTitle").textContent = data.booking_id
+          ? `Заявка #${data.booking_id} создана`
+          : "Заявка создана";
+        document.getElementById("successMeta").innerHTML = `
+          <div><strong>${escapeHtml(item.title)}</strong></div>
+          <div>Дата заезда: ${formatRuDate(dateVal)} · ${state.buyQty} ${escapeHtml(item.unit)}</div>
+          <div>Сумма: <strong>${fmtPrice(data.total_price)}</strong></div>
+          <div>Гость: ${escapeHtml(guestName)} (${escapeHtml(phone)})</div>
+        `;
+        const payLines = [data.payment_info, data.admin_phone ? `Телефон базы: ${data.admin_phone}` : ""].filter(Boolean);
+        document.getElementById("successPayInfo").textContent = payLines.join(" ");
+        document.getElementById("buySuccess").classList.add("show");
+      } catch (ex) {
+        err.textContent = ex.message || "Ошибка сети, попробуйте ещё раз";
+        err.classList.add("show");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Купить";
       }
     };
 
-    document.getElementById("payBtn").onclick = () => {
-      if (!selectedItem) return;
-      const dateVal = document.getElementById("dateInput").value;
-      const payload = `pay_${selectedItem.id}_${dateVal}_${currentQty}`;
-      const botUrl = `https://max.ru/${botUsername}?start=${encodeURIComponent(payload)}`;
-
+    document.getElementById("openBotBtn").onclick = () => {
+      if (!state.lastBotUrl) return;
       if (window.WebApp && typeof window.WebApp.openMaxLink === "function") {
-        window.WebApp.openMaxLink(botUrl);
+        window.WebApp.openMaxLink(state.lastBotUrl);
       } else {
-        window.open(botUrl, "_blank");
+        window.open(state.lastBotUrl, "_blank");
       }
     };
 
     async function bootstrap() {
-      initDate();
       if (window.WebApp && typeof window.WebApp.ready === "function") {
         window.WebApp.ready();
       }
       const res = await fetch("/api/catalog");
       const data = await res.json();
-      botUsername = data.bot_username || botUsername;
-      allItems = data.items || [];
-      renderFilters();
-      renderCatalog();
+
+      state.botUsername = data.bot_username || state.botUsername;
+      state.todayStr = data.today || new Date().toISOString().split("T")[0];
+      state.settings = data.settings || {};
+      state.categories = data.categories || [];
+      state.items = data.items || [];
+      state.busy = data.busy || {};
+
+      if (state.categories.length) {
+        state.activeCategory = state.categories[0].name;
+      } else if (state.items.length) {
+        state.activeCategory = state.items[0].category;
+      }
+
+      applySettings();
+      renderAllCategoryViews();
     }
 
     bootstrap();

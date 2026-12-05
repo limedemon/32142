@@ -13,73 +13,113 @@ import db
 logger = logging.getLogger(__name__)
 
 
-async def parse_and_save_booking(
+async def resolve_booking_from_payload(
     payload: Optional[str],
     *,
     user_id: Optional[int] = None,
     chat_id: Optional[int] = None,
 ) -> Optional[dict]:
-    """Разбирает стартовый payload вида: pay_<item_id>_<YYYY-MM-DD>_<qty> и сохраняет в БД."""
-    if not payload or not payload.startswith("pay_"):
+    """Поддерживает два формата payload:
+    1) booking_<id> — готовая заявка, созданная на сайте/в Mini App
+    2) pay_<item_id>_<YYYY-MM-DD>_<qty> — быстрый переход без формы
+    """
+    if not payload:
         return None
 
-    parts = payload.split("_", 3)
-    if len(parts) != 4:
+    if payload.startswith("booking_"):
+        raw_id = payload.split("_", 1)[1]
+        if raw_id.isdigit():
+            saved = await db.get_booking(int(raw_id))
+            if saved:
+                return {
+                    "id": saved["id"],
+                    "title": saved["place_title"],
+                    "unit": saved["place_unit"],
+                    "price": saved["place_price"],
+                    "date": saved["check_in"],
+                    "qty": saved["qty"],
+                    "total": saved["total_price"],
+                    "guest_name": saved.get("guest_name", ""),
+                    "phone": saved.get("phone", ""),
+                }
         return None
 
-    _, item_id, date_str, qty_str = parts
-    item = await db.get_place(item_id)
-    if not item:
-        return None
+    if payload.startswith("pay_"):
+        parts = payload.split("_", 3)
+        if len(parts) != 4:
+            return None
 
-    try:
-        qty = max(1, min(30, int(qty_str)))
-    except ValueError:
-        qty = 1
+        _, item_id, date_str, qty_str = parts
+        item = await db.get_place(item_id)
+        if not item:
+            return None
 
-    try:
-        check_in_date = date.fromisoformat(date_str)
-    except ValueError:
-        check_in_date = date.today()
+        try:
+            qty = max(1, min(30, int(qty_str)))
+        except ValueError:
+            qty = 1
 
-    total = int(item["price"]) * qty
-    booking_id = await db.create_booking(
-        place_id=item["id"],
-        check_in=check_in_date,
-        qty=qty,
-        total_price=total,
-        user_id=user_id,
-        chat_id=chat_id,
-    )
+        try:
+            check_in_date = date.fromisoformat(date_str)
+        except ValueError:
+            check_in_date = date.today()
 
-    return {
-        "id": booking_id,
-        "item": item,
-        "date": check_in_date.isoformat(),
-        "qty": qty,
-        "total": total,
-    }
+        total = int(item["price"]) * qty
+        booking_id = await db.create_booking(
+            place_id=item["id"],
+            check_in=check_in_date,
+            qty=qty,
+            total_price=total,
+            user_id=user_id,
+            chat_id=chat_id,
+        )
+
+        return {
+            "id": booking_id,
+            "title": item["title"],
+            "unit": item["unit"],
+            "price": item["price"],
+            "date": check_in_date.isoformat(),
+            "qty": qty,
+            "total": total,
+            "guest_name": "",
+            "phone": "",
+        }
+
+    return None
 
 
-def format_booking_text(booking: dict) -> str:
-    item = booking["item"]
+async def format_booking_text(booking: dict) -> str:
+    settings = await db.get_settings()
     total_fmt = f"{booking['total']:,}".replace(",", " ")
-    price_fmt = f"{item['price']:,}".replace(",", " ")
+    price_fmt = f"{booking['price']:,}".replace(",", " ")
     header = (
-        f"🏕 Заявка на бронирование #{booking['id']}"
+        f"Заявка на бронирование #{booking['id']}"
         if booking.get("id")
-        else "🏕 Заявка на бронирование"
+        else "Заявка на бронирование"
     )
-    return (
-        f"{header}\n\n"
-        f"• Объект: {item['title']}\n"
-        f"• Дата заезда: {booking['date']}\n"
-        f"• Длительность: {booking['qty']} ({item['unit']})\n"
-        f"• Тариф: {price_fmt} ₽ / {item['unit']}\n"
-        f"• Итого к оплате: {total_fmt} ₽\n\n"
-        f"Напишите ваш номер телефона для подтверждения брони "
-        f"или подключите онлайн-оплату (ЮKassa / СБП) на этом шаге."
-    )
+    lines = [
+        header,
+        "",
+        f"• Объект: {booking['title']}",
+        f"• Дата заезда: {booking['date']}",
+        f"• Длительность: {booking['qty']} ({booking['unit']})",
+        f"• Тариф: {price_fmt} ₽ / {booking['unit']}",
+        f"• Итого: {total_fmt} ₽",
+    ]
+    if booking.get("guest_name"):
+        lines.append(f"• Гость: {booking['guest_name']}")
+    if booking.get("phone"):
+        lines.append(f"• Телефон: {booking['phone']}")
+
+    payment_info = settings.get("payment_info", "").strip()
+    admin_phone = settings.get("admin_phone", "").strip()
+    lines.append("")
+    if payment_info:
+        lines.append(payment_info)
+    if admin_phone:
+        lines.append(f"Телефон администратора: {admin_phone}")
+    return "\n".join(lines)
 
 
 def build_bot_and_dispatcher(token: str) -> tuple[Bot, Dispatcher]:
@@ -92,7 +132,7 @@ def build_bot_and_dispatcher(token: str) -> tuple[Bot, Dispatcher]:
         user = getattr(event, "user", None)
         user_id = getattr(user, "user_id", None) if user else None
 
-        booking = await parse_and_save_booking(
+        booking = await resolve_booking_from_payload(
             payload,
             user_id=user_id,
             chat_id=event.chat_id,
@@ -101,16 +141,16 @@ def build_bot_and_dispatcher(token: str) -> tuple[Bot, Dispatcher]:
         if booking:
             await event.bot.send_message(
                 chat_id=event.chat_id,
-                text=format_booking_text(booking),
+                text=await format_booking_text(booking),
             )
             return
 
         await event.bot.send_message(
             chat_id=event.chat_id,
             text=(
-                "Добро пожаловать на базу отдыха «Лесная заводь»! 🌲\n\n"
-                "Откройте мини-приложение, выберите домик или беседку и нажмите «Оплатить» — "
-                "заявка сразу придёт сюда."
+                "Добро пожаловать на базу отдыха «Лесная заводь»!\n\n"
+                "Откройте мини-приложение, выберите категорию, свободную дату "
+                "в календаре и нажмите «Купить» — заявка сразу появится здесь."
             ),
         )
 
@@ -125,19 +165,19 @@ def build_bot_and_dispatcher(token: str) -> tuple[Bot, Dispatcher]:
         recipient = getattr(event.message, "recipient", None)
         chat_id = getattr(recipient, "chat_id", None) if recipient else None
 
-        booking = await parse_and_save_booking(
+        booking = await resolve_booking_from_payload(
             payload,
             user_id=user_id,
             chat_id=chat_id,
         )
 
         if booking:
-            await event.message.answer(format_booking_text(booking))
+            await event.message.answer(await format_booking_text(booking))
             return
 
         await event.message.answer(
-            "Привет! Выберите домик или баню в мини-приложении «Лесная заводь», "
-            "и я сразу оформлю бронирование."
+            "Здравствуйте! Откройте мини-приложение «Лесная заводь», "
+            "чтобы посмотреть домики, беседки, бани и свободные даты."
         )
 
     return bot, dp
@@ -147,8 +187,7 @@ async def run_bot_polling() -> None:
     token = os.getenv("BOT_TOKEN", "").strip()
     if not token:
         logger.warning(
-            "BOT_TOKEN не задан — веб-сервер Mini App работает, но бот MAX не запущен. "
-            "Добавьте BOT_TOKEN в переменные окружения Bothost."
+            "BOT_TOKEN не задан — веб-сервер и админка работают, бот MAX не запущен."
         )
         return
 
