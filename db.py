@@ -236,6 +236,85 @@ async def close_db() -> None:
         _pool = None
 
 
+# -------------------- FIRST-USER ADMIN CLAIM --------------------
+
+async def get_admin_info() -> dict[str, Any]:
+    """Возвращает данные первого пользователя, получившего права администратора."""
+    if _pool is None:
+        return {"admin_user_id": None, "admin_chat_id": None, "admin_name": ""}
+    async with _pool.acquire() as conn:
+        rows = await conn.fetch(
+            "SELECT key, value FROM settings WHERE key IN ('admin_user_id', 'admin_chat_id', 'admin_name')"
+        )
+    data = {r["key"]: r["value"] for r in rows}
+    uid = int(data["admin_user_id"]) if data.get("admin_user_id", "").isdigit() else None
+    cid = int(data["admin_chat_id"]) if data.get("admin_chat_id", "").lstrip("-").isdigit() else None
+    return {
+        "admin_user_id": uid,
+        "admin_chat_id": cid,
+        "admin_name": data.get("admin_name", ""),
+    }
+
+
+async def claim_first_admin(
+    user_id: int,
+    chat_id: Optional[int] = None,
+    name: str = "",
+) -> tuple[bool, Optional[int]]:
+    """Атомарно выдаёт админку первому пользователю, написавшему боту.
+
+    Возвращает (claimed_now, current_admin_user_id).
+    """
+    if _pool is None or user_id is None:
+        return False, None
+
+    async with _pool.acquire() as conn:
+        async with conn.transaction():
+            inserted = await conn.fetchval(
+                """
+                INSERT INTO settings (key, value)
+                VALUES ('admin_user_id', $1)
+                ON CONFLICT (key) DO NOTHING
+                RETURNING value
+                """,
+                str(user_id),
+            )
+            if inserted is not None:
+                if chat_id is not None:
+                    await conn.execute(
+                        """
+                        INSERT INTO settings (key, value) VALUES ('admin_chat_id', $1)
+                        ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value
+                        """,
+                        str(chat_id),
+                    )
+                if name:
+                    await conn.execute(
+                        """
+                        INSERT INTO settings (key, value) VALUES ('admin_name', $1)
+                        ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value
+                        """,
+                        name.strip(),
+                    )
+                return True, int(user_id)
+
+            existing_raw = await conn.fetchval(
+                "SELECT value FROM settings WHERE key = 'admin_user_id'"
+            )
+            existing_id = int(existing_raw) if existing_raw and existing_raw.isdigit() else None
+
+            # Если это сам действующий админ — обновим chat_id, чтобы уведомления точно доходили
+            if existing_id == int(user_id) and chat_id is not None:
+                await conn.execute(
+                    """
+                    INSERT INTO settings (key, value) VALUES ('admin_chat_id', $1)
+                    ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value
+                    """,
+                    str(chat_id),
+                )
+            return False, existing_id
+
+
 # -------------------- SETTINGS --------------------
 
 async def get_settings() -> dict[str, str]:

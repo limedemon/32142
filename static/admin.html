@@ -4,24 +4,26 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Админка — Лесная заводь</title>
+  <script src="https://st.max.ru/js/max-web-app.js" defer></script>
   <style>
     :root {
-      --pine: #15231b;
-      --pine-hover: #253d2e;
-      --linen: #f5f1e8;
-      --paper: #fbf9f4;
-      --ink: #18211b;
-      --muted: #5d6860;
-      --line: rgba(24, 33, 27, 0.12);
-      --free-bg: #dcf0e1;
-      --free-border: #b3dbbd;
-      --free-text: #164e2b;
-      --busy-bg: #fae0e0;
-      --busy-border: #efc0c0;
-      --busy-text: #962727;
-      --warn-bg: #fbf1d8;
-      --warn-border: #e5cd8d;
-      --warn-text: #6e5210;
+      --forest: #0f3825;
+      --forest-hover: #175237;
+      --canvas: #edf2ee;
+      --surface: #ffffff;
+      --soft: #f5f8f5;
+      --ink: #0f1f16;
+      --muted: #425549;
+      --line: rgba(15, 56, 37, 0.14);
+      --amber: #e2781a;
+      --amber-hover: #c9660f;
+      --gold: #ffbe55;
+      --free-bg: #239c52;
+      --busy-bg: #dc3a3a;
+      --booked-bg: #9f1c1c;
+      --warn-bg: #fff4d6;
+      --warn-border: #eab949;
+      --warn-text: #734c00;
       --serif: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
       --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
     }
@@ -30,7 +32,7 @@
 
     body {
       font-family: var(--sans);
-      background: var(--linen);
+      background: var(--canvas);
       color: var(--ink);
       min-height: 100vh;
       -webkit-font-smoothing: antialiased;
@@ -43,13 +45,13 @@
       align-items: center;
       justify-content: center;
       padding: 20px;
-      background: var(--pine);
+      background: linear-gradient(160deg, #0b2d1f 0%, #154e34 55%, #092419 100%);
     }
 
     .login-card {
       width: 100%;
-      max-width: 380px;
-      background: var(--paper);
+      max-width: 400px;
+      background: var(--surface);
       border-radius: 20px;
       padding: 28px 24px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
@@ -57,15 +59,17 @@
 
     .login-card h1 {
       font-family: var(--serif);
-      font-weight: 400;
-      font-size: 26px;
+      font-weight: 600;
+      font-size: 27px;
+      color: var(--forest);
       margin-bottom: 6px;
     }
 
     .login-card p {
       font-size: 13.5px;
+      line-height: 1.5;
       color: var(--muted);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     /* SHELL */
@@ -73,13 +77,14 @@
       position: sticky;
       top: 0;
       z-index: 30;
-      background: var(--pine);
-      color: var(--linen);
+      background: var(--forest);
+      color: #ffffff;
       padding: 14px 18px;
+      box-shadow: 0 4px 16px rgba(8, 32, 22, 0.2);
     }
 
     .topbar-inner {
-      max-width: 920px;
+      max-width: 940px;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -90,42 +95,43 @@
 
     .topbar-title {
       font-family: var(--serif);
-      font-size: 20px;
-      letter-spacing: 0.01em;
+      font-size: 21px;
+      font-weight: 600;
     }
 
     .topbar-actions {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
 
     .link-light {
-      color: rgba(245, 241, 232, 0.85);
+      color: #ffffff;
       text-decoration: none;
       font-size: 13px;
-      padding: 6px 12px;
-      border: 1px solid rgba(245, 241, 232, 0.22);
+      font-weight: 600;
+      padding: 7px 13px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
       border-radius: 999px;
-      background: transparent;
+      background: rgba(255, 255, 255, 0.08);
       cursor: pointer;
     }
-    .link-light:hover { background: rgba(255, 255, 255, 0.1); }
+    .link-light:hover { background: rgba(255, 255, 255, 0.18); }
 
     .nav {
-      background: var(--paper);
+      background: var(--surface);
       border-bottom: 1px solid var(--line);
       position: sticky;
-      top: 56px;
+      top: 58px;
       z-index: 20;
     }
 
     .nav-inner {
-      max-width: 920px;
+      max-width: 940px;
       margin: 0 auto;
       padding: 0 18px;
       display: flex;
-      gap: 20px;
+      gap: 22px;
       overflow-x: auto;
       scrollbar-width: none;
     }
@@ -136,41 +142,50 @@
       background: none;
       border: none;
       padding: 13px 0;
-      font-size: 14px;
-      font-weight: 500;
+      font-size: 14.5px;
+      font-weight: 600;
       color: var(--muted);
       white-space: nowrap;
       cursor: pointer;
     }
-    .nav-tab.active {
-      color: var(--ink);
-      font-weight: 600;
-    }
+    .nav-tab.active { color: var(--forest); }
     .nav-tab.active::after {
       content: "";
       position: absolute;
       left: 0;
       right: 0;
       bottom: 0;
-      height: 2px;
-      background: var(--pine);
+      height: 3px;
+      border-radius: 3px 3px 0 0;
+      background: var(--amber);
     }
 
     .wrap {
-      max-width: 920px;
+      max-width: 940px;
       margin: 0 auto;
       padding: 20px 18px 60px;
     }
 
     .banner-warn {
       background: var(--warn-bg);
-      border: 1px solid var(--warn-border);
+      border: 1.5px solid var(--warn-border);
       color: var(--warn-text);
-      padding: 11px 14px;
+      padding: 12px 14px;
       border-radius: 12px;
       font-size: 13px;
       margin-bottom: 16px;
-      line-height: 1.45;
+      line-height: 1.48;
+    }
+
+    .owner-bar {
+      background: #e2f2e7;
+      border: 1px solid #b4dec0;
+      color: #0e4a25;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      margin-bottom: 16px;
+      font-weight: 600;
     }
 
     .section-bar {
@@ -184,41 +199,37 @@
 
     .section-bar h2 {
       font-family: var(--serif);
-      font-weight: 400;
-      font-size: 24px;
+      font-weight: 600;
+      font-size: 25px;
+      color: var(--forest);
     }
 
     /* CONTROLS */
     .btn {
-      background: var(--pine);
-      color: var(--linen);
+      background: var(--amber);
+      color: #ffffff;
       border: none;
       border-radius: 10px;
       padding: 10px 16px;
       font-size: 13.5px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
     }
-    .btn:hover { background: var(--pine-hover); }
+    .btn:hover { background: var(--amber-hover); }
     .btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
-    .btn-ghost {
-      background: var(--paper);
-      color: var(--ink);
-      border: 1px solid var(--line);
-    }
-    .btn-ghost:hover { background: var(--linen); }
+    .btn-dark { background: var(--forest); color: #ffffff; }
+    .btn-dark:hover { background: var(--forest-hover); }
 
-    .btn-green {
-      background: var(--free-bg);
-      color: var(--free-text);
-      border: 1px solid var(--free-border);
+    .btn-ghost {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1.5px solid var(--line);
     }
-    .btn-red {
-      background: var(--busy-bg);
-      color: var(--busy-text);
-      border: 1px solid var(--busy-border);
-    }
+    .btn-ghost:hover { background: var(--canvas); }
+
+    .btn-green { background: var(--free-bg); color: #ffffff; }
+    .btn-red { background: var(--busy-bg); color: #ffffff; }
 
     .btn-sm {
       padding: 7px 12px;
@@ -230,11 +241,16 @@
       width: 100%;
       padding: 11px 12px;
       border-radius: 10px;
-      border: 1px solid var(--line);
-      background: var(--linen);
+      border: 1.5px solid var(--line);
+      background: var(--soft);
       color: var(--ink);
       font-family: var(--sans);
       font-size: 14px;
+    }
+    .input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--forest);
+      background: #ffffff;
     }
 
     textarea { min-height: 92px; resize: vertical; }
@@ -243,10 +259,10 @@
     .field label {
       display: block;
       font-size: 11.5px;
-      font-weight: 600;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      color: var(--muted);
+      color: var(--forest);
       margin-bottom: 5px;
     }
 
@@ -264,28 +280,30 @@
     }
 
     .chip {
-      border: 1px solid var(--line);
-      background: var(--paper);
-      color: var(--muted);
-      padding: 6px 12px;
+      border: 1.5px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 7px 14px;
       border-radius: 999px;
       font-size: 13px;
+      font-weight: 600;
       cursor: pointer;
     }
     .chip.active {
-      background: var(--pine);
-      border-color: var(--pine);
-      color: var(--linen);
+      background: var(--forest);
+      border-color: var(--forest);
+      color: #ffffff;
     }
 
     /* CARDS & LISTS */
     .stack { display: grid; gap: 12px; }
 
     .panel {
-      background: var(--paper);
+      background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 16px;
       padding: 16px;
+      box-shadow: 0 6px 18px rgba(15, 56, 37, 0.05);
     }
 
     .item-head {
@@ -296,27 +314,19 @@
       margin-bottom: 8px;
     }
 
-    .item-title {
-      font-size: 16px;
-      font-weight: 700;
-    }
-
-    .item-sub {
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.5;
-    }
+    .item-title { font-size: 16px; font-weight: 700; color: var(--ink); }
+    .item-sub { font-size: 13.5px; color: var(--muted); line-height: 1.5; }
 
     .status-pill {
       font-size: 11.5px;
-      font-weight: 600;
-      padding: 4px 10px;
+      font-weight: 700;
+      padding: 5px 11px;
       border-radius: 999px;
       white-space: nowrap;
     }
-    .st-pending { background: var(--warn-bg); color: var(--warn-text); border: 1px solid var(--warn-border); }
-    .st-paid { background: var(--free-bg); color: var(--free-text); border: 1px solid var(--free-border); }
-    .st-cancelled { background: var(--busy-bg); color: var(--busy-text); border: 1px solid var(--busy-border); }
+    .st-pending { background: var(--amber); color: #ffffff; }
+    .st-paid { background: var(--free-bg); color: #ffffff; }
+    .st-cancelled { background: var(--busy-bg); color: #ffffff; }
 
     .actions {
       display: flex;
@@ -327,18 +337,14 @@
       border-top: 1px solid var(--line);
     }
 
-    .thumb-row {
-      display: flex;
-      gap: 14px;
-      align-items: flex-start;
-    }
+    .thumb-row { display: flex; gap: 14px; align-items: flex-start; }
 
     .thumb {
-      width: 78px;
-      height: 58px;
+      width: 80px;
+      height: 60px;
       border-radius: 10px;
       object-fit: cover;
-      background: var(--pine);
+      background: var(--forest);
       flex-shrink: 0;
     }
 
@@ -350,15 +356,18 @@
     }
 
     .month-card {
-      background: var(--paper);
+      background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 14px;
-      padding: 14px;
+      padding: 15px;
+      box-shadow: 0 6px 16px rgba(15, 56, 37, 0.05);
     }
 
     .month-title {
       font-family: var(--serif);
-      font-size: 17px;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--forest);
       margin-bottom: 10px;
       text-transform: capitalize;
     }
@@ -366,39 +375,39 @@
     .weekdays, .days-grid {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
-      gap: 5px;
+      gap: 6px;
     }
 
     .weekdays span {
       text-align: center;
       font-size: 11px;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--muted);
       padding-bottom: 4px;
     }
 
     .day {
       height: 36px;
-      border-radius: 8px;
-      border: 1px solid transparent;
+      border-radius: 9px;
+      border: none;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 13px;
-      font-weight: 600;
+      font-size: 13.5px;
+      font-weight: 700;
       cursor: pointer;
     }
     .day.empty { visibility: hidden; pointer-events: none; }
-    .day.past { color: rgba(24, 33, 27, 0.28); background: transparent; cursor: default; font-weight: 400; }
-    .day.free { background: var(--free-bg); border-color: var(--free-border); color: var(--free-text); }
-    .day.blocked { background: var(--busy-bg); border-color: var(--busy-border); color: var(--busy-text); }
-    .day.booked { background: #e8b4b4; border-color: #d68e8e; color: #701616; cursor: not-allowed; }
+    .day.past { color: #aab6ae; background: #f1f4f2; cursor: default; font-weight: 500; }
+    .day.free { background: var(--free-bg); color: #ffffff; }
+    .day.blocked { background: var(--busy-bg); color: #ffffff; }
+    .day.booked { background: var(--booked-bg); color: #ffffff; cursor: not-allowed; }
 
     /* MODAL */
     .overlay {
       position: fixed;
       inset: 0;
-      background: rgba(14, 24, 18, 0.56);
+      background: rgba(8, 32, 22, 0.64);
       display: none;
       align-items: center;
       justify-content: center;
@@ -412,7 +421,7 @@
       max-width: 540px;
       max-height: 92dvh;
       overflow-y: auto;
-      background: var(--paper);
+      background: var(--surface);
       border-radius: 18px;
       padding: 20px;
     }
@@ -423,19 +432,20 @@
       align-items: center;
       margin-bottom: 16px;
     }
-    .modal-head h3 { font-family: var(--serif); font-weight: 400; font-size: 22px; }
+    .modal-head h3 { font-family: var(--serif); font-weight: 600; font-size: 22px; color: var(--forest); }
 
     .toast {
       position: fixed;
       bottom: 20px;
       left: 50%;
       transform: translateX(-50%);
-      background: var(--pine);
-      color: var(--linen);
-      padding: 10px 18px;
+      background: var(--forest);
+      color: #ffffff;
+      padding: 11px 20px;
       border-radius: 999px;
       font-size: 13.5px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+      font-weight: 600;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
       display: none;
       z-index: 200;
     }
@@ -454,12 +464,15 @@
   <div class="login-wrap hidden" id="loginView">
     <form class="login-card" id="loginForm">
       <h1>Лесная заводь</h1>
-      <p>Вход в панель управления базой отдыха</p>
+      <p>
+        Напишите первым в бот MAX и нажмите <strong>/admin</strong> — бот пришлёт ссылку входа без пароля.
+        Либо введите пароль администратора ниже:
+      </p>
       <div class="field">
         <label for="pwdInput">Пароль администратора</label>
         <input class="input" type="password" id="pwdInput" placeholder="Введите пароль" required />
       </div>
-      <div id="loginErr" style="color:#962727;font-size:13px;margin-bottom:10px;"></div>
+      <div id="loginErr" style="color:#dc3a3a;font-size:13px;font-weight:600;margin-bottom:10px;"></div>
       <button type="submit" class="btn" style="width:100%;">Войти</button>
     </form>
   </div>
@@ -486,8 +499,10 @@
     </nav>
 
     <main class="wrap">
+      <div class="owner-bar hidden" id="ownerBar"></div>
+
       <div class="banner-warn hidden" id="pwdBanner">
-        Сейчас используется временный пароль <strong>admin123</strong>. Добавьте переменную окружения <code>ADMIN_PASSWORD</code> в настройках Bothost, чтобы защитить админку.
+        Резервный пароль сейчас <strong>admin123</strong>. При желании задайте свой <code>ADMIN_PASSWORD</code> в переменных окружения Bothost.
       </div>
 
       <!-- ВКЛАДКА 1: БРОНИРОВАНИЯ -->
@@ -516,8 +531,8 @@
             <select id="calPlaceSelect"></select>
           </div>
           <p class="item-sub">
-            Нажмите на зелёную дату, чтобы закрыть её вручную (станет красной). Повторный клик откроет дату обратно.
-            Тёмно-красные даты заняты подтверждёнными бронями (меняются во вкладке «Бронирования»).
+            Клик по зелёной дате закрывает её красным; повторный клик снова открывает зелёным.
+            Тёмно-красные дни заняты подтверждёнными бронями (меняются во вкладке «Бронирования»).
           </p>
         </div>
         <div class="months-grid" id="adminCalendar"></div>
@@ -647,7 +662,7 @@
       </div>
 
       <div class="row-2" style="align-items:center;margin-bottom:14px;">
-        <label style="display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer;">
+        <label style="display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;cursor:pointer;">
           <input type="checkbox" id="pActive" checked /> Показывать на сайте
         </label>
         <div class="field" style="margin:0;">
@@ -770,6 +785,16 @@
       S.busy = data.busy || {};
       S.settings = data.settings || {};
 
+      const info = data.admin_info || {};
+      const ownerBar = document.getElementById("ownerBar");
+      if (info.admin_user_id) {
+        ownerBar.textContent = `Администратор в MAX: ${info.admin_name || "ID " + info.admin_user_id} — все новые заявки прилетают в чат с ботом.`;
+        ownerBar.classList.remove("hidden");
+      } else {
+        ownerBar.textContent = "Администратор в MAX ещё не назначен — напишите боту первым, чтобы привязать уведомления и вход без пароля.";
+        ownerBar.classList.remove("hidden");
+      }
+
       document.getElementById("pwdBanner").classList.toggle("hidden", !data.is_default_password);
       if (!S.calPlaceId && S.places.length) S.calPlaceId = S.places[0].id;
 
@@ -780,7 +805,6 @@
       renderSettings();
     }
 
-    /* ========== BOOKINGS ========== */
     function statusLabel(st) {
       if (st === "paid") return `<span class="status-pill st-paid">Оплачено</span>`;
       if (st === "cancelled") return `<span class="status-pill st-cancelled">Отменено</span>`;
@@ -805,7 +829,7 @@
               <div class="item-title">#${b.id} · ${esc(b.place_title)}</div>
               <div class="item-sub">
                 Дата: <strong>${esc(b.check_in)}</strong> · ${b.qty} ${esc(b.place_unit)} · <strong>${fmtPrice(b.total_price)}</strong><br/>
-                Гость: ${esc(b.guest_name || "Без имени")} ${b.phone ? `· <a href="tel:${esc(b.phone)}" style="color:inherit;font-weight:600;">${esc(b.phone)}</a>` : ""}
+                Гость: ${esc(b.guest_name || "Без имени")} ${b.phone ? `· <a href="tel:${esc(b.phone)}" style="color:inherit;font-weight:700;">${esc(b.phone)}</a>` : ""}
               </div>
             </div>
             ${statusLabel(b.status)}
@@ -841,7 +865,6 @@
       });
     }
 
-    /* ========== CALENDAR ========== */
     function renderCalendarTab() {
       const sel = document.getElementById("calPlaceSelect");
       sel.innerHTML = S.places.map((p) => `<option value="${esc(p.id)}" ${p.id === S.calPlaceId ? "selected" : ""}>${esc(p.category)} — ${esc(p.title)}</option>`).join("");
@@ -914,7 +937,6 @@
       });
     }
 
-    /* ========== PLACES ========== */
     function renderPlaces() {
       const el = document.getElementById("placesList");
       if (!S.places.length) {
@@ -938,7 +960,7 @@
             </div>
           </div>
           <div class="actions">
-            <button class="btn btn-ghost btn-sm" data-pedit="${esc(p.id)}">Редактировать</button>
+            <button class="btn btn-dark btn-sm" data-pedit="${esc(p.id)}">Редактировать</button>
             <button class="btn btn-red btn-sm" data-pdel="${esc(p.id)}">Удалить</button>
           </div>
         </div>
@@ -960,10 +982,7 @@
 
     function renderPhotoPreview(url) {
       const box = document.getElementById("pPhotoPreview");
-      if (!url) {
-        box.innerHTML = "";
-        return;
-      }
+      if (!url) { box.innerHTML = ""; return; }
       box.innerHTML = `
         <div style="display:flex;align-items:center;gap:10px;">
           <img src="${esc(url)}" style="width:96px;height:64px;object-fit:cover;border-radius:8px;" />
@@ -1000,7 +1019,6 @@
       document.getElementById("placeModal").classList.add("open");
     }
 
-    /* ========== CATEGORIES & SETTINGS ========== */
     function renderCategories() {
       const el = document.getElementById("categoriesList");
       el.innerHTML = S.categories.map((c) => `
@@ -1061,7 +1079,6 @@
       document.getElementById("setPayInfo").value = S.settings.payment_info || "";
     }
 
-    /* ========== EVENTS ========== */
     document.getElementById("loginForm").onsubmit = async (e) => {
       e.preventDefault();
       const err = document.getElementById("loginErr");
@@ -1221,13 +1238,32 @@
     };
 
     async function init() {
+      if (window.WebApp && typeof window.WebApp.ready === "function") {
+        window.WebApp.ready();
+      }
       const me = await fetch("/api/admin/me").then((r) => r.json());
       if (me.authenticated) {
         showApp();
         await loadState();
-      } else {
-        showLogin();
+        return;
       }
+      // Пробуем автоматический вход через MAX Mini App initData
+      const initData = window.WebApp && window.WebApp.initData;
+      if (initData) {
+        try {
+          const authRes = await fetch("/api/admin/max-auth", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ init_data: initData }),
+          }).then((r) => r.json());
+          if (authRes.authenticated) {
+            showApp();
+            await loadState();
+            return;
+          }
+        } catch (_) {}
+      }
+      showLogin();
     }
 
     init();

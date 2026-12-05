@@ -2,7 +2,6 @@
 
 import asyncio
 import calendar
-import hashlib
 import hmac
 import logging
 import os
@@ -13,13 +12,14 @@ from typing import Any, Optional
 
 import uvicorn
 from dotenv import load_dotenv
-from fastapi import Depends, FastAPI, File, HTTPException, Request, Response, UploadFile
-from fastapi.responses import FileResponse
+from fastapi import Depends, FastAPI, File, HTTPException, Query, Request, Response, UploadFile
+from fastapi.responses import FileResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
+import admin_auth
 import db
-from bot import run_bot_polling
+from bot import notify_admin_new_booking, run_bot_polling
 
 load_dotenv()
 
@@ -36,22 +36,18 @@ ADMIN_COOKIE = "lz_admin_session"
 MAX_UPLOAD_BYTES = 5 * 1024 * 1024
 
 
-def _admin_password() -> str:
-    return (os.getenv("ADMIN_PASSWORD") or "admin123").strip()
-
-
-def _is_default_password() -> bool:
-    return not bool((os.getenv("ADMIN_PASSWORD") or "").strip())
-
-
-def _session_token() -> str:
-    secret = _admin_password().encode("utf-8")
-    return hmac.new(secret, b"lesnaya-zavod-admin-v1", hashlib.sha256).hexdigest()
+def _set_admin_cookie(response: Response) -> None:
+    response.set_cookie(
+        key=ADMIN_COOKIE,
+        value=admin_auth.session_cookie_token(),
+        httponly=True,
+        samesite="lax",
+        max_age=60 * 60 * 24 * 30,
+    )
 
 
 def _is_admin(request: Request) -> bool:
-    cookie_val = request.cookies.get(ADMIN_COOKIE, "")
-    return bool(cookie_val) and hmac.compare_digest(cookie_val, _session_token())
+    return admin_auth.verify_session_cookie(request.cookies.get(ADMIN_COOKIE, ""))
 
 
 def require_admin(request: Request) -> None:
@@ -65,7 +61,6 @@ def require_db() -> None:
 
 
 def _three_month_bounds(ref: Optional[date] = None) -> tuple[date, date]:
-    """Диапазон от 1-го числа текущего месяца до последнего дня месяца +2 (ровно 3 месяца)."""
     today = ref or date.today()
     start = today.replace(day=1)
     end_month = today.month + 2
@@ -100,6 +95,10 @@ app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
 class LoginBody(BaseModel):
     password: str
+
+
+class MaxAuthBody(BaseModel):
+    init_data: str
 
 
 class BookingCreateBody(BaseModel):
@@ -166,7 +165,13 @@ async def index():
 
 
 @app.get("/admin")
-async def admin_page():
+async def admin_page(key: Optional[str] = Query(default=None)):
+    if key:
+        info = await db.get_admin_info()
+        if admin_auth.verify_magic_token(key, info.get("admin_user_id")):
+            resp = RedirectResponse(url="/admin", status_code=302)
+            _set_admin_cookie(resp)
+            return resp
     return FileResponse(STATIC_DIR / "admin.html")
 
 
@@ -181,7 +186,7 @@ async def health():
 # -------------------- PUBLIC API --------------------
 
 @app.get("/api/catalog")
-async def get_catalog():
+async def get_catalog(request: Request):
     today = date.today()
     start, end = _three_month_bounds(today)
     categories = await db.list_categories(include_inactive=False)
@@ -192,6 +197,7 @@ async def get_catalog():
     return {
         "bot_username": os.getenv("BOT_USERNAME", "your_bot_username").lstrip("@"),
         "db_connected": db.is_connected(),
+        "is_admin": _is_admin(request),
         "today": today.isoformat(),
         "settings": settings,
         "categories": categories,
@@ -233,6 +239,11 @@ async def create_public_booking(body: BookingCreateBody):
         status="pending",
     )
 
+    if booking_id:
+        saved = await db.get_booking(booking_id)
+        if saved:
+            asyncio.create_task(notify_admin_new_booking(saved))
+
     bot_username = os.getenv("BOT_USERNAME", "your_bot_username").lstrip("@")
     payload = (
         f"booking_{booking_id}"
@@ -267,24 +278,34 @@ async def serve_image(img_id: str):
 
 @app.get("/api/admin/me")
 async def admin_me(request: Request):
+    info = await db.get_admin_info()
     return {
         "authenticated": _is_admin(request),
-        "is_default_password": _is_default_password(),
+        "is_default_password": admin_auth.is_default_password(),
+        "admin_claimed": info.get("admin_user_id") is not None,
+        "admin_name": info.get("admin_name") or "",
         "db_connected": db.is_connected(),
     }
 
 
+@app.post("/api/admin/max-auth")
+async def admin_max_auth(body: MaxAuthBody, response: Response):
+    """Автоматический вход в админку внутри MAX Mini App для первого написавшего боту."""
+    verified_uid = admin_auth.verify_max_init_data(body.init_data)
+    if verified_uid is None:
+        return {"authenticated": False}
+    info = await db.get_admin_info()
+    if info.get("admin_user_id") == verified_uid:
+        _set_admin_cookie(response)
+        return {"authenticated": True}
+    return {"authenticated": False}
+
+
 @app.post("/api/admin/login")
 async def admin_login(body: LoginBody, response: Response):
-    if not hmac.compare_digest(body.password.strip(), _admin_password()):
+    if not hmac.compare_digest(body.password.strip(), admin_auth.admin_password()):
         raise HTTPException(status_code=401, detail="Неверный пароль")
-    response.set_cookie(
-        key=ADMIN_COOKIE,
-        value=_session_token(),
-        httponly=True,
-        samesite="lax",
-        max_age=60 * 60 * 24 * 30,
-    )
+    _set_admin_cookie(response)
     return {"ok": True}
 
 
@@ -300,10 +321,12 @@ async def admin_logout(response: Response):
 async def admin_state():
     today = date.today()
     start, end = _three_month_bounds(today)
+    info = await db.get_admin_info()
     return {
         "today": today.isoformat(),
         "db_connected": db.is_connected(),
-        "is_default_password": _is_default_password(),
+        "is_default_password": admin_auth.is_default_password(),
+        "admin_info": info,
         "categories": await db.list_categories(include_inactive=True),
         "places": await db.list_places(include_inactive=True),
         "bookings": await db.list_bookings(limit=150),
