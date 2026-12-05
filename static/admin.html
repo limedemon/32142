@@ -499,7 +499,10 @@
     </nav>
 
     <main class="wrap">
-      <div class="owner-bar hidden" id="ownerBar"></div>
+      <div class="owner-bar hidden" id="ownerBar" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span id="ownerBarText"></span>
+        <button type="button" class="btn btn-red btn-sm hidden" id="resetOwnerBtn">Сбросить админа</button>
+      </div>
 
       <div class="banner-warn hidden" id="pwdBanner">
         Резервный пароль сейчас <strong>admin123</strong>. При желании задайте свой <code>ADMIN_PASSWORD</code> в переменных окружения Bothost.
@@ -787,11 +790,15 @@
 
       const info = data.admin_info || {};
       const ownerBar = document.getElementById("ownerBar");
+      const ownerText = document.getElementById("ownerBarText");
+      const resetBtn = document.getElementById("resetOwnerBtn");
       if (info.admin_user_id) {
-        ownerBar.textContent = `Администратор в MAX: ${info.admin_name || "ID " + info.admin_user_id} — все новые заявки прилетают в чат с ботом.`;
+        ownerText.textContent = `Администратор в MAX: ${info.admin_name || "ID " + info.admin_user_id} — все новые заявки прилетают в чат с ботом.`;
+        resetBtn.classList.remove("hidden");
         ownerBar.classList.remove("hidden");
       } else {
-        ownerBar.textContent = "Администратор в MAX ещё не назначен — напишите боту первым, чтобы привязать уведомления и вход без пароля.";
+        ownerText.textContent = "Администратор в MAX не назначен — кто первым напишет боту, тот и получит права администратора.";
+        resetBtn.classList.add("hidden");
         ownerBar.classList.remove("hidden");
       }
 
@@ -1099,6 +1106,13 @@
     document.getElementById("logoutBtn").onclick = async () => {
       await fetch("/api/admin/logout", { method: "POST" });
       showLogin();
+    };
+
+    document.getElementById("resetOwnerBtn").onclick = async () => {
+      if (!confirm("Сбросить текущего администратора MAX? Следующий человек, который напишет боту, станет новым админом.")) return;
+      await api("/api/admin/reset-owner", { method: "POST" });
+      toast("Администратор сброшен — напишите боту первым!");
+      await loadState();
     };
 
     document.getElementById("navTabs").querySelectorAll(".nav-tab").forEach((btn) => {

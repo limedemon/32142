@@ -455,6 +455,12 @@ async def admin_update_settings(body: SettingsBody):
     return await db.update_settings(body.values)
 
 
+@app.post("/api/admin/reset-owner", dependencies=[Depends(require_admin), Depends(require_db)])
+async def admin_reset_owner():
+    await db.reset_admin()
+    return {"ok": True}
+
+
 if __name__ == "__main__":
     port = int(os.getenv("PORT", "3000"))
     logger.info("Старт сервера на 0.0.0.0:%s", port)

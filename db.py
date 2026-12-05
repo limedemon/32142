@@ -315,6 +315,16 @@ async def claim_first_admin(
             return False, existing_id
 
 
+async def reset_admin() -> None:
+    """Сбрасывает привязку администратора MAX (следующий написавший боту станет новым админом)."""
+    if _pool is None:
+        return
+    async with _pool.acquire() as conn:
+        await conn.execute(
+            "DELETE FROM settings WHERE key IN ('admin_user_id', 'admin_chat_id', 'admin_name')"
+        )
+
+
 # -------------------- SETTINGS --------------------
 
 async def get_settings() -> dict[str, str]:
@@ -575,16 +585,17 @@ async def get_busy_map(start_day: date, end_day: date) -> dict[str, dict[str, st
             busy.setdefault(r["place_id"], {})[r["day"].isoformat()] = "blocked"
 
         # 2) Подтверждённые / оплаченные бронирования
+        lookback_start = start_day - timedelta(days=31)
         booking_rows = await conn.fetch(
             """
             SELECT b.place_id, b.check_in, b.qty, p.unit
             FROM bookings b
             JOIN places p ON p.id = b.place_id
             WHERE b.status = 'paid'
-              AND b.check_in >= $1 - INTERVAL '31 days'
+              AND b.check_in >= $1
               AND b.check_in <= $2
             """,
-            start_day,
+            lookback_start,
             end_day,
         )
         for r in booking_rows:
