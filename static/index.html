@@ -3,147 +3,473 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Лесная заводь — Бронирование</title>
-  <!-- MAX Bridge SDK -->
+  <title>Лесная заводь — База отдыха у воды</title>
   <script src="https://st.max.ru/js/max-web-app.js" defer></script>
   <style>
     :root {
-      --bg: #f4f5f0;
-      --surface: #ffffff;
-      --text: #1c241e;
-      --muted: #667068;
-      --accent: #2c6e49;
-      --accent-dark: #205236;
-      --border: #e3e7e0;
-      --radius: 16px;
+      --pine-950: #0e1812;
+      --pine-900: #15231b;
+      --pine-800: #1e3227;
+      --pine-700: #2c4637;
+      --linen: #f5f1e8;
+      --linen-deep: #ece6d9;
+      --paper: #fbf9f4;
+      --ink: #18211b;
+      --ink-muted: #5d6860;
+      --line: rgba(24, 33, 27, 0.11);
+      --line-light: rgba(245, 241, 232, 0.16);
+      --cedar: #b87b44;
+      --cedar-hover: #a06633;
+      --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--pine-950);
+    }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      padding-bottom: 32px;
+      font-family: var(--sans);
+      color: var(--ink);
+      background: var(--linen);
+      -webkit-font-smoothing: antialiased;
       -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
     }
 
-    header {
-      background: linear-gradient(135deg, #1d4630 0%, #2c6e49 100%);
-      color: #fff;
-      padding: 20px 16px 24px;
-      border-radius: 0 0 24px 24px;
-    }
-
-    header h1 {
-      font-size: 22px;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-
-    header p {
-      font-size: 14px;
-      opacity: 0.9;
-    }
-
-    .filters {
+    /* ================= HERO WELCOME SCREEN ================= */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      min-height: 100dvh;
+      background: radial-gradient(120% 85% at 75% 18%, #253d2e 0%, #15231b 52%, #0d1611 100%);
+      color: var(--linen);
       display: flex;
-      gap: 8px;
-      padding: 14px 16px 6px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-    .filters::-webkit-scrollbar { display: none; }
-
-    .chip {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 14px;
-      font-weight: 500;
-      white-space: nowrap;
-      cursor: pointer;
-      transition: 0.15s;
-    }
-    .chip.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
-
-    .grid {
-      display: grid;
-      gap: 14px;
-      padding: 10px 16px;
-      max-width: 640px;
-      margin: 0 auto;
-    }
-
-    .card {
-      background: var(--surface);
-      border-radius: var(--radius);
-      overflow: hidden;
-      border: 1px solid var(--border);
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
-    }
-
-    .card-cover {
-      height: 112px;
-      padding: 14px;
-      display: flex;
+      flex-direction: column;
       justify-content: space-between;
-      align-items: flex-start;
-      color: #fff;
+      padding: 22px 20px 28px;
+      overflow: hidden;
+      isolation: isolate;
     }
 
-    .badge {
-      background: rgba(255, 255, 255, 0.22);
-      backdrop-filter: blur(6px);
-      padding: 4px 10px;
-      border-radius: 999px;
+    /* Тонкая текстура плёнки / бумаги */
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.045;
+      pointer-events: none;
+      z-index: 1;
+      background-image: radial-gradient(#ffffff 0.7px, transparent 0.7px);
+      background-size: 16px 16px;
+    }
+
+    /* Тёплое свечение окна / заката на горизонте */
+    .hero-glow {
+      position: absolute;
+      right: -12%;
+      bottom: 18%;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(210, 146, 82, 0.22) 0%, rgba(210, 146, 82, 0.05) 45%, transparent 72%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Атмосферная векторная сцена леса и заводи */
+    .hero-scenery {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      height: 52%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.92;
+    }
+
+    .hero-top {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 720px;
+      width: 100%;
+      margin: 0 auto;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line-light);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      letter-spacing: 0.14em;
       font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--linen);
+    }
+
+    .brand-mark {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--cedar);
+      box-shadow: 0 0 12px rgba(184, 123, 68, 0.7);
+    }
+
+    .hero-loc {
+      font-size: 12px;
+      color: rgba(245, 241, 232, 0.62);
+      letter-spacing: 0.03em;
+    }
+
+    .hero-center {
+      position: relative;
+      z-index: 2;
+      max-width: 640px;
+      width: 100%;
+      margin: auto;
+      padding: 40px 0 56px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #d7a675;
+      margin-bottom: 18px;
       font-weight: 600;
     }
 
-    .guests {
-      font-size: 12px;
-      background: rgba(0, 0, 0, 0.25);
-      padding: 4px 10px;
+    .hero-title {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(38px, 9.5vw, 60px);
+      line-height: 1.04;
+      letter-spacing: -0.02em;
+      color: #fbf8f1;
+      margin-bottom: 20px;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: #e4c39f;
+    }
+
+    .hero-desc {
+      font-size: 16px;
+      line-height: 1.58;
+      color: rgba(245, 241, 232, 0.78);
+      max-width: 440px;
+      margin-bottom: 34px;
+      font-weight: 400;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--linen);
+      color: var(--pine-950);
+      border: none;
       border-radius: 999px;
+      padding: 16px 28px;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.34);
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+
+    .hero-cta:hover {
+      background: #ffffff;
+    }
+
+    .hero-cta:active {
+      transform: scale(0.97);
+    }
+
+    .hero-cta svg {
+      transition: transform 0.2s ease;
+    }
+
+    .hero-cta:hover svg {
+      transform: translateX(3px);
+    }
+
+    .hero-bottom {
+      position: relative;
+      z-index: 2;
+      max-width: 720px;
+      width: 100%;
+      margin: 0 auto;
+      padding-top: 16px;
+      border-top: 1px solid var(--line-light);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 12px;
+      color: rgba(245, 241, 232, 0.6);
+    }
+
+    .hero-bottom span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-bottom i {
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: rgba(245, 241, 232, 0.35);
+      display: inline-block;
+    }
+
+    /* ================= CATALOG SECTION ================= */
+    .catalog-section {
+      background: var(--linen);
+      min-height: 100vh;
+      padding-bottom: 56px;
+    }
+
+    .catalog-bar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(245, 241, 232, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .catalog-bar-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 14px 20px 0;
+    }
+
+    .bar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .back-link {
+      background: none;
+      border: none;
+      color: var(--ink-muted);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 0;
+    }
+
+    .back-link:hover { color: var(--ink); }
+
+    .bar-title {
+      font-family: var(--serif);
+      font-size: 19px;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .bar-count {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 22px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+
+    .tab {
+      position: relative;
+      background: none;
+      border: none;
+      padding: 8px 0 12px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      cursor: pointer;
+      transition: color 0.15s;
+    }
+
+    .tab.active {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .tab.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: var(--pine-800);
+    }
+
+    .catalog-intro {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 26px 20px 8px;
+    }
+
+    .catalog-intro h2 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 28px;
+      line-height: 1.15;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .catalog-intro p {
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    .grid {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 16px 20px 0;
+      display: grid;
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      box-shadow: 0 14px 32px rgba(20, 32, 24, 0.06);
+    }
+
+    .card-visual {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: var(--pine-900);
+    }
+
+    .card-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-visual svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .card-meta-top {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .tag-pill {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(14, 24, 18, 0.56);
+      color: var(--linen);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .tag-guests {
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(251, 249, 244, 0.9);
+      color: var(--ink);
+      font-weight: 500;
     }
 
     .card-body {
-      padding: 14px;
+      padding: 18px 18px 20px;
+    }
+
+    .card-cat {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--cedar);
+      font-weight: 600;
+      margin-bottom: 6px;
     }
 
     .card-title {
-      font-size: 17px;
-      font-weight: 700;
-      margin-bottom: 4px;
+      font-family: var(--serif);
+      font-size: 23px;
+      font-weight: 400;
+      line-height: 1.18;
+      color: var(--ink);
+      margin-bottom: 8px;
     }
 
     .card-subtitle {
-      font-size: 13px;
-      color: var(--muted);
-      margin-bottom: 10px;
-      line-height: 1.4;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--ink-muted);
+      margin-bottom: 14px;
     }
 
     .features {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-bottom: 14px;
+      margin-bottom: 18px;
     }
 
     .feature {
       font-size: 12px;
-      background: var(--bg);
-      color: var(--text);
-      padding: 4px 8px;
-      border-radius: 8px;
+      color: var(--ink-muted);
+      background: var(--linen);
+      border: 1px solid var(--line);
+      padding: 4px 10px;
+      border-radius: 999px;
     }
 
     .card-footer {
@@ -151,35 +477,57 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    .price-block {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .price-label {
+      font-size: 11px;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
     }
 
     .price {
-      font-size: 18px;
-      font-weight: 800;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.02em;
     }
+
     .price span {
       font-size: 13px;
       font-weight: 400;
-      color: var(--muted);
+      color: var(--ink-muted);
     }
 
-    .btn {
-      background: var(--accent);
-      color: #fff;
+    .btn-book {
+      background: var(--pine-900);
+      color: var(--linen);
       border: none;
-      border-radius: 12px;
-      padding: 11px 18px;
+      border-radius: 999px;
+      padding: 12px 22px;
       font-size: 14px;
       font-weight: 600;
       cursor: pointer;
+      transition: background 0.15s ease, transform 0.15s ease;
     }
-    .btn:active { background: var(--accent-dark); transform: scale(0.98); }
 
-    /* Модальное окно бронирования */
+    .btn-book:hover { background: var(--pine-700); }
+    .btn-book:active { transform: scale(0.97); }
+
+    /* ================= BOOKING SHEET ================= */
     .overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.48);
+      background: rgba(14, 24, 18, 0.56);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
       display: none;
       align-items: flex-end;
       justify-content: center;
@@ -188,83 +536,270 @@
     .overlay.open { display: flex; }
 
     .sheet {
-      background: var(--surface);
+      background: var(--paper);
       width: 100%;
       max-width: 520px;
-      border-radius: 22px 22px 0 0;
-      padding: 20px 16px 28px;
-      animation: slideUp 0.2s ease-out;
+      border-radius: 24px 24px 0 0;
+      padding: 12px 20px 30px;
+      box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.22);
+      animation: sheetUp 0.22s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    @keyframes slideUp {
-      from { transform: translateY(40px); opacity: 0; }
+    .sheet-handle {
+      width: 38px;
+      height: 4px;
+      border-radius: 99px;
+      background: rgba(24, 33, 27, 0.16);
+      margin: 0 auto 16px;
+    }
+
+    @keyframes sheetUp {
+      from { transform: translateY(36px); opacity: 0; }
       to { transform: translateY(0); opacity: 1; }
     }
 
     .sheet-head {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .sheet-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cedar);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .sheet-title {
+      font-family: var(--serif);
+      font-size: 24px;
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    .close-btn {
+      background: var(--linen);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .field {
       margin-bottom: 14px;
     }
 
-    .sheet-title { font-size: 18px; font-weight: 700; }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 7px;
+    }
 
-    .close-btn {
-      background: var(--bg);
-      border: none;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      font-size: 18px;
+    .field input[type="date"] {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--linen);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 15px;
+    }
+
+    .stepper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--linen);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 6px;
+    }
+
+    .stepper button {
+      width: 40px;
+      height: 40px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 20px;
       cursor: pointer;
     }
 
-    .field { margin-bottom: 12px; }
-    .field label {
-      display: block;
-      font-size: 13px;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-    .field input {
-      width: 100%;
-      padding: 12px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      font-size: 15px;
-      background: var(--bg);
+    .stepper button:active { background: var(--linen-deep); }
+
+    .stepper-val {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
     }
 
     .summary {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      padding: 12px 0 16px;
-      font-size: 16px;
-      font-weight: 700;
+      align-items: baseline;
+      padding: 16px 0 18px;
+      margin-top: 6px;
+      border-top: 1px solid var(--line);
     }
 
-    .btn-full {
+    .summary-label {
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    .summary-price {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .btn-pay {
       width: 100%;
-      padding: 14px;
+      background: var(--pine-900);
+      color: var(--linen);
+      border: none;
+      border-radius: 999px;
+      padding: 15px 20px;
       font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn-pay:hover { background: var(--pine-700); }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--ink-muted);
+      font-size: 15px;
+    }
+
+    @media (min-width: 640px) {
+      .hero { padding: 28px 32px 34px; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
   </style>
 </head>
 <body>
-  <header>
-    <h1>База отдыха «Лесная заводь»</h1>
-    <p>Выберите место и перейдите к оплате в боте</p>
-  </header>
 
-  <div class="filters" id="filters"></div>
-  <main class="grid" id="catalog"></main>
+  <!-- ГЛАВНЫЙ ЭКРАН ПРИВЕТСТВИЯ -->
+  <section class="hero" id="welcome">
+    <div class="hero-glow"></div>
 
+    <!-- Атмосферный силуэт хвойного берега и тихой заводи -->
+    <svg class="hero-scenery" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#294233" stop-opacity="0" />
+          <stop offset="65%" stop-color="#1b2d22" stop-opacity="0.55" />
+          <stop offset="100%" stop-color="#0d1611" stop-opacity="0.95" />
+        </linearGradient>
+        <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#14231b" />
+          <stop offset="100%" stop-color="#0a120d" />
+        </linearGradient>
+      </defs>
+      <!-- Дальний гряда леса -->
+      <path d="M0,330 Q160,270 330,305 T690,285 T1040,300 L1200,275 L1200,500 L0,500 Z" fill="#18291f" opacity="0.7" />
+      <!-- Средний силуэт елей -->
+      <path d="M0,375 L35,315 L55,345 L88,285 L120,350 L155,295 L190,360 L240,315 L280,365 L345,335 L410,372 L520,355 L610,372 L700,340 L760,368 L830,305 L875,355 L920,275 L965,350 L1020,290 L1075,355 L1130,270 L1180,345 L1200,330 L1200,500 L0,500 Z" fill="#122017" />
+      <!-- Маленький силуэт A-frame на берегу с тёплым окном -->
+      <polygon points="895,368 935,312 975,368" fill="#0d1711" />
+      <polygon points="926,368 935,336 944,368" fill="#d99a5b" opacity="0.88" />
+      <!-- Поверхность тихой заводи -->
+      <rect x="0" y="370" width="1200" height="130" fill="url(#water)" />
+      <!-- Отражение тёплого окна в воде -->
+      <ellipse cx="935" cy="402" rx="16" ry="3.5" fill="#d99a5b" opacity="0.32" />
+      <ellipse cx="935" cy="416" rx="11" ry="2.2" fill="#d99a5b" opacity="0.2" />
+      <ellipse cx="935" cy="430" rx="6" ry="1.5" fill="#d99a5b" opacity="0.14" />
+      <!-- Лёгкая рябь воды -->
+      <line x1="120" y1="406" x2="290" y2="406" stroke="#f5f1e8" stroke-opacity="0.08" stroke-width="1" />
+      <line x1="460" y1="428" x2="670" y2="428" stroke="#f5f1e8" stroke-opacity="0.06" stroke-width="1" />
+      <line x1="780" y1="452" x2="1010" y2="452" stroke="#f5f1e8" stroke-opacity="0.07" stroke-width="1" />
+      <rect x="0" y="0" width="1200" height="500" fill="url(#mist)" />
+    </svg>
+
+    <header class="hero-top">
+      <div class="brand">
+        <span class="brand-mark"></span>
+        <span>Лесная заводь</span>
+      </div>
+      <div class="hero-loc">База отдыха у воды</div>
+    </header>
+
+    <div class="hero-center">
+      <span class="eyebrow">Сосновый бор · Тихая заводь</span>
+      <h1 class="hero-title">Место, где время <em>замедляется</em></h1>
+      <p class="hero-desc">
+        Уединённые домики среди сосен, тёплые беседки у самого берега и русская баня на дровах — выберите идеальное место для отдыха.
+      </p>
+      <button class="hero-cta" id="openListBtn">
+        <span>Открыть список</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h14"></path>
+          <path d="m12 5 7 7-7 7"></path>
+        </svg>
+      </button>
+    </div>
+
+    <footer class="hero-bottom">
+      <span>Домики, беседки и баня</span>
+      <span>Круглый год <i></i> Прямое бронирование</span>
+    </footer>
+  </section>
+
+  <!-- КАТАЛОГ ОБЪЕКТОВ -->
+  <section class="catalog-section" id="catalogSection">
+    <div class="catalog-bar">
+      <div class="catalog-bar-inner">
+        <div class="bar-row">
+          <button class="back-link" id="backTopBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m15 18-6-6 6-6"></path>
+            </svg>
+            Главная
+          </button>
+          <div class="bar-title">Лесная заводь</div>
+          <div class="bar-count" id="itemsCount"></div>
+        </div>
+        <div class="tabs" id="filters"></div>
+      </div>
+    </div>
+
+    <div class="catalog-intro">
+      <h2>Доступные места</h2>
+      <p>Выберите домик, беседку или баню, чтобы указать дату и рассчитать стоимость.</p>
+    </div>
+
+    <main class="grid" id="catalog"></main>
+  </section>
+
+  <!-- МОДАЛКА БРОНИРОВАНИЯ -->
   <div class="overlay" id="overlay">
     <div class="sheet">
+      <div class="sheet-handle"></div>
       <div class="sheet-head">
-        <div class="sheet-title" id="sheetTitle">Бронирование</div>
+        <div>
+          <div class="sheet-eyebrow" id="sheetCat">Бронирование</div>
+          <div class="sheet-title" id="sheetTitle">Объект</div>
+        </div>
         <button class="close-btn" id="closeSheet" aria-label="Закрыть">×</button>
       </div>
 
@@ -274,16 +809,20 @@
       </div>
 
       <div class="field">
-        <label for="qtyInput" id="qtyLabel">Количество</label>
-        <input type="number" id="qtyInput" min="1" max="14" value="1" />
+        <label id="qtyLabel">Количество</label>
+        <div class="stepper">
+          <button type="button" id="qtyMinus" aria-label="Меньше">−</button>
+          <span class="stepper-val" id="qtyDisplay">1</span>
+          <button type="button" id="qtyPlus" aria-label="Больше">+</button>
+        </div>
       </div>
 
       <div class="summary">
-        <span>Итого:</span>
-        <span id="totalPrice">0 ₽</span>
+        <span class="summary-label">Итого к оплате</span>
+        <span class="summary-price" id="totalPrice">0 ₽</span>
       </div>
 
-      <button class="btn btn-full" id="payBtn">Оплатить в боте</button>
+      <button class="btn-pay" id="payBtn">Перейти к оплате в боте</button>
     </div>
   </div>
 
@@ -292,13 +831,82 @@
     let botUsername = "your_bot_username";
     let activeCategory = "Все";
     let selectedItem = null;
+    let currentQty = 1;
 
     const fmtPrice = (n) => new Intl.NumberFormat("ru-RU").format(n) + " ₽";
 
+    // Индивидуальные архитектурные иллюстрации (работают без внешних CDN, пока не загружены фото в админке)
+    function artworkFor(item) {
+      if (item.image_url) {
+        return `<img src="${item.image_url}" alt="${item.title}" loading="lazy" />`;
+      }
+      const id = item.id || "";
+      if (id === "lakehouse") {
+        return `
+          <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice">
+            <rect width="640" height="360" fill="#172a2e" />
+            <circle cx="500" cy="90" r="68" fill="#d99a5b" opacity="0.16" />
+            <path d="M0,225 Q160,185 360,210 T640,195 L640,360 L0,360 Z" fill="#112024" />
+            <rect x="215" y="148" width="180" height="82" fill="#0d171a" />
+            <polygon points="205,150 305,112 405,150" fill="#1f353b" />
+            <rect x="242" y="172" width="54" height="44" fill="#df9f62" opacity="0.88" />
+            <rect x="310" y="172" width="58" height="44" fill="#df9f62" opacity="0.72" />
+            <rect x="0" y="232" width="640" height="128" fill="#0e1b1f" />
+            <rect x="380" y="246" width="120" height="8" fill="#32464b" />
+            <rect x="244" y="255" width="50" height="6" rx="3" fill="#df9f62" opacity="0.22" />
+            <rect x="314" y="270" width="46" height="4" rx="2" fill="#df9f62" opacity="0.14" />
+          </svg>`;
+      }
+      if (id === "gazebo") {
+        return `
+          <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice">
+            <rect width="640" height="360" fill="#231e19" />
+            <circle cx="320" cy="180" r="110" fill="#d88f4c" opacity="0.16" />
+            <path d="M0,255 Q200,220 420,248 T640,235 L640,360 L0,360 Z" fill="#171411" />
+            <polygon points="180,155 320,98 460,155" fill="#13100e" />
+            <rect x="208" y="155" width="10" height="105" fill="#13100e" />
+            <rect x="422" y="155" width="10" height="105" fill="#13100e" />
+            <rect x="218" y="218" width="204" height="10" fill="#2e241c" />
+            <circle cx="265" cy="166" r="4" fill="#f0b878" />
+            <circle cx="320" cy="172" r="4.5" fill="#f0b878" />
+            <circle cx="375" cy="166" r="4" fill="#f0b878" />
+            <path d="M218,158 Q320,180 422,158" fill="none" stroke="#f0b878" stroke-opacity="0.45" stroke-width="1.5" />
+          </svg>`;
+      }
+      if (id === "banya") {
+        return `
+          <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice">
+            <rect width="640" height="360" fill="#1d221c" />
+            <circle cx="430" cy="210" r="95" fill="#d89250" opacity="0.14" />
+            <path d="M0,248 Q190,225 410,244 T640,232 L640,360 L0,360 Z" fill="#131712" />
+            <rect x="145" y="148" width="185" height="105" fill="#10140f" />
+            <polygon points="130,150 237,108 345,150" fill="#262d24" />
+            <rect x="255" y="182" width="44" height="38" fill="#e0a263" opacity="0.82" />
+            <!-- Сибирский чан и пар -->
+            <path d="M392,216 L468,216 L456,256 L404,256 Z" fill="#2d231b" />
+            <path d="M412,202 Q404,182 416,164 T412,130" fill="none" stroke="#f5f1e8" stroke-opacity="0.32" stroke-width="2.5" stroke-linecap="round" />
+            <path d="M434,204 Q444,184 432,162 T438,126" fill="none" stroke="#f5f1e8" stroke-opacity="0.24" stroke-width="2.5" stroke-linecap="round" />
+            <path d="M452,202 Q446,184 456,168" fill="none" stroke="#f5f1e8" stroke-opacity="0.2" stroke-width="2" stroke-linecap="round" />
+          </svg>`;
+      }
+      // По умолчанию — A-Frame в сосновом бору
+      return `
+        <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice">
+          <rect width="640" height="360" fill="#18271e" />
+          <circle cx="320" cy="195" r="115" fill="#d99a5b" opacity="0.16" />
+          <path d="M0,250 L48,180 L84,230 L135,165 L185,245 L460,245 L510,175 L560,235 L605,170 L640,220 L640,360 L0,360 Z" fill="#111d16" />
+          <polygon points="215,260 320,96 425,260" fill="#0d1611" />
+          <polygon points="282,260 320,162 358,260" fill="#df9e5d" opacity="0.9" />
+          <line x1="320" y1="162" x2="320" y2="260" stroke="#0d1611" stroke-width="3" />
+          <line x1="296" y1="220" x2="344" y2="220" stroke="#0d1611" stroke-width="3" />
+          <rect x="0" y="260" width="640" height="100" fill="#0e1712" />
+        </svg>`;
+    }
+
     function initDate() {
-      const today = new Date();
-      today.setDate(today.getDate() + 1);
-      const iso = today.toISOString().split("T")[0];
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      const iso = tomorrow.toISOString().split("T")[0];
       const input = document.getElementById("dateInput");
       input.min = iso;
       input.value = iso;
@@ -310,11 +918,11 @@
       el.innerHTML = cats
         .map(
           (c) =>
-            `<button class="chip ${c === activeCategory ? "active" : ""}" data-cat="${c}">${c}</button>`
+            `<button class="tab ${c === activeCategory ? "active" : ""}" data-cat="${c}">${c}</button>`
         )
         .join("");
 
-      el.querySelectorAll(".chip").forEach((btn) => {
+      el.querySelectorAll(".tab").forEach((btn) => {
         btn.onclick = () => {
           activeCategory = btn.dataset.cat;
           renderFilters();
@@ -329,24 +937,38 @@
           ? allItems
           : allItems.filter((i) => i.category === activeCategory);
 
+      document.getElementById("itemsCount").textContent = `${list.length} поз.`;
       const el = document.getElementById("catalog");
+
+      if (!list.length) {
+        el.innerHTML = `<div class="empty-state">В этой категории пока нет доступных мест.</div>`;
+        return;
+      }
+
       el.innerHTML = list
         .map(
           (item) => `
           <article class="card">
-            <div class="card-cover" style="background:${item.accent}">
-              <span class="badge">${item.badge}</span>
-              <span class="guests">${item.guests}</span>
+            <div class="card-visual">
+              ${artworkFor(item)}
+              <div class="card-meta-top">
+                ${item.badge ? `<span class="tag-pill">${item.badge}</span>` : "<span></span>"}
+                <span class="tag-guests">${item.guests}</span>
+              </div>
             </div>
             <div class="card-body">
-              <div class="card-title">${item.title}</div>
-              <div class="card-subtitle">${item.subtitle}</div>
+              <div class="card-cat">${item.category}</div>
+              <h3 class="card-title">${item.title}</h3>
+              <p class="card-subtitle">${item.subtitle}</p>
               <div class="features">
-                ${item.features.map((f) => `<span class="feature">${f}</span>`).join("")}
+                ${(item.features || []).map((f) => `<span class="feature">${f}</span>`).join("")}
               </div>
               <div class="card-footer">
-                <div class="price">${fmtPrice(item.price)} <span>/ ${item.unit}</span></div>
-                <button class="btn" data-id="${item.id}">Оплатить</button>
+                <div class="price-block">
+                  <span class="price-label">Стоимость</span>
+                  <div class="price">${fmtPrice(item.price)} <span>/ ${item.unit}</span></div>
+                </div>
+                <button class="btn-book" data-id="${item.id}">Забронировать</button>
               </div>
             </div>
           </article>
@@ -361,17 +983,18 @@
 
     function updateSummary() {
       if (!selectedItem) return;
-      const qty = Math.max(1, parseInt(document.getElementById("qtyInput").value || "1", 10));
-      document.getElementById("totalPrice").textContent = fmtPrice(selectedItem.price * qty);
+      document.getElementById("qtyDisplay").textContent = `${currentQty} ${selectedItem.unit}`;
+      document.getElementById("totalPrice").textContent = fmtPrice(selectedItem.price * currentQty);
     }
 
     function openSheet(id) {
       selectedItem = allItems.find((i) => i.id === id);
       if (!selectedItem) return;
 
+      currentQty = 1;
+      document.getElementById("sheetCat").textContent = selectedItem.category;
       document.getElementById("sheetTitle").textContent = selectedItem.title;
-      document.getElementById("qtyLabel").textContent = `Количество (${selectedItem.unit})`;
-      document.getElementById("qtyInput").value = "1";
+      document.getElementById("qtyLabel").textContent = `Длительность (${selectedItem.unit})`;
       updateSummary();
       document.getElementById("overlay").classList.add("open");
     }
@@ -380,17 +1003,37 @@
       document.getElementById("overlay").classList.remove("open");
     }
 
+    document.getElementById("openListBtn").onclick = () => {
+      document.getElementById("catalogSection").scrollIntoView({ behavior: "smooth" });
+    };
+
+    document.getElementById("backTopBtn").onclick = () => {
+      document.getElementById("welcome").scrollIntoView({ behavior: "smooth" });
+    };
+
     document.getElementById("closeSheet").onclick = closeSheet;
     document.getElementById("overlay").onclick = (e) => {
       if (e.target.id === "overlay") closeSheet();
     };
-    document.getElementById("qtyInput").oninput = updateSummary;
+
+    document.getElementById("qtyMinus").onclick = () => {
+      if (currentQty > 1) {
+        currentQty -= 1;
+        updateSummary();
+      }
+    };
+
+    document.getElementById("qtyPlus").onclick = () => {
+      if (currentQty < 14) {
+        currentQty += 1;
+        updateSummary();
+      }
+    };
 
     document.getElementById("payBtn").onclick = () => {
       if (!selectedItem) return;
       const dateVal = document.getElementById("dateInput").value;
-      const qtyVal = Math.max(1, parseInt(document.getElementById("qtyInput").value || "1", 10));
-      const payload = `pay_${selectedItem.id}_${dateVal}_${qtyVal}`;
+      const payload = `pay_${selectedItem.id}_${dateVal}_${currentQty}`;
       const botUrl = `https://max.ru/${botUsername}?start=${encodeURIComponent(payload)}`;
 
       if (window.WebApp && typeof window.WebApp.openMaxLink === "function") {
