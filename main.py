@@ -1,4 +1,4 @@
-"""Точка входа для Bothost: FastAPI (Mini App + API) и MAX-бот в одном процессе."""
+"""Точка входа для Bothost: FastAPI (Mini App + API), PostgreSQL и MAX-бот."""
 
 import asyncio
 import logging
@@ -12,8 +12,8 @@ from fastapi import FastAPI
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
+import db
 from bot import run_bot_polling
-from catalog import CATALOG
 
 load_dotenv()
 
@@ -29,6 +29,7 @@ STATIC_DIR = BASE_DIR / "static"
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
+    await db.init_db()
     bot_task = asyncio.create_task(run_bot_polling())
     try:
         yield
@@ -38,9 +39,10 @@ async def lifespan(_: FastAPI):
             await bot_task
         except asyncio.CancelledError:
             pass
+        await db.close_db()
 
 
-app = FastAPI(title="База отдыха — MAX Mini App", lifespan=lifespan)
+app = FastAPI(title="Лесная заводь — MAX Mini App", lifespan=lifespan)
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
 
@@ -51,14 +53,19 @@ async def index():
 
 @app.get("/health")
 async def health():
-    return {"status": "ok"}
+    return {
+        "status": "ok",
+        "db": "connected" if db.is_connected() else "fallback",
+    }
 
 
 @app.get("/api/catalog")
 async def get_catalog():
+    items = await db.list_places()
     return {
         "bot_username": os.getenv("BOT_USERNAME", "your_bot_username").lstrip("@"),
-        "items": CATALOG,
+        "db_connected": db.is_connected(),
+        "items": items,
     }
 
 
